@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { navLinks } from "@/data/navigation";
+import { aboutLinks, navLinks } from "@/data/navigation";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -30,23 +30,45 @@ export function Footer() {
           </p>
         </div>
 
-        {/* Explore */}
-        <div className="md:min-w-40">
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-text">
-            Explore
-          </h2>
-          <ul className="mt-4 space-y-2.5">
-            {navLinks.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className="text-sm text-muted transition-colors duration-200 hover:text-primary"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+        {/* Footer link columns */}
+        <div className="grid grid-cols-2 gap-12 sm:gap-16">
+          {/* Explore */}
+          <div className="md:min-w-32">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-text">
+              Explore
+            </h2>
+            <ul className="mt-4 space-y-2.5">
+              {navLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-muted transition-colors duration-200 hover:text-primary"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* About */}
+          <div className="md:min-w-32">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-text">
+              About
+            </h2>
+            <ul className="mt-4 space-y-2.5">
+              {aboutLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-muted transition-colors duration-200 hover:text-primary"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
 
