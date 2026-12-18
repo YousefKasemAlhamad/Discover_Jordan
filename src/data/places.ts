@@ -11,7 +11,8 @@ export const places: Place[] = [
     governorate: "Ma'an",
     shortDescription:
       "Walk through the narrow Siq to the rose-red city carved into sandstone cliffs by the Nabataeans over 2,000 years ago.",
-    coverImage: "",
+    coverImage:
+      "https://pub-c9783e5602224308ad693dd86c0c0ed0.r2.dev/Al-khazneh.jpg",
     coverImageAlt: "The Treasury (Al-Khazneh) carved into rose-red rock at Petra",
     coordinates: { lat: 30.3285, lng: 35.4444 },
   },
