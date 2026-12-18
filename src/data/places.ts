@@ -22,7 +22,8 @@ export const places: Place[] = [
     governorate: "Jerash",
     shortDescription:
       "Stroll colonnaded streets, grand temples and theatres in one of the best-preserved Roman provincial cities in the world.",
-    coverImage: "",
+    coverImage:
+      "https://pub-c9783e5602224308ad693dd86c0c0ed0.r2.dev/Jerash.webp",
     coverImageAlt: "The Oval Plaza and colonnade of ancient Jerash",
     coordinates: { lat: 32.2747, lng: 35.8961 },
   },
