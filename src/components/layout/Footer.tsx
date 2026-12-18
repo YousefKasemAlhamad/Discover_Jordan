@@ -1,7 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { MapPin } from "lucide-react";
-import { getPlaceHref, places } from "@/data/places";
 import { navLinks } from "@/data/navigation";
 
 export function Footer() {
@@ -9,9 +7,9 @@ export function Footer() {
 
   return (
     <footer className="border-t border-border bg-surface">
-      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-14 sm:px-6 md:grid-cols-12 lg:px-8">
+      <div className="mx-auto flex max-w-7xl flex-col justify-between gap-10 px-4 py-14 sm:px-6 md:flex-row lg:px-8">
         {/* Brand & tagline */}
-        <div className="md:col-span-5">
+        <div>
           <Link href="/" className="group inline-flex items-center gap-2.5">
             <Image
               src="/logo.png"
@@ -32,31 +30,8 @@ export function Footer() {
           </p>
         </div>
 
-        {/* Destinations */}
-        <div className="md:col-span-4">
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-text">
-            Destinations
-          </h2>
-          <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5">
-            {places.map((place) => (
-              <li key={place.slug}>
-                <Link
-                  href={getPlaceHref(place.slug)}
-                  className="group inline-flex items-center gap-1.5 text-sm text-muted transition-colors duration-200 hover:text-primary"
-                >
-                  <MapPin
-                    className="h-3.5 w-3.5 text-secondary transition-colors group-hover:text-primary"
-                    aria-hidden="true"
-                  />
-                  {place.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
         {/* Explore */}
-        <div className="md:col-span-3">
+        <div className="md:min-w-40">
           <h2 className="text-sm font-semibold uppercase tracking-wider text-text">
             Explore
           </h2>
