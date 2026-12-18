@@ -43,6 +43,10 @@
   --desert-rim-bright: #fff8e3;
   --desert-rim-mid: #fde4b4;
   --desert-rim-opacity: 0.85;
+  --camel-coat-top: #b86638;
+  --camel-coat-bottom: #8a4623;
+  --camel-far: #693319;
+  --camel-highlight: #eba26a;
 
   color-scheme: light;
 }
@@ -83,6 +87,10 @@
   --desert-rim-bright: #f5ecda;
   --desert-rim-mid: #d6ba9a;
   --desert-rim-opacity: 0.55;
+  --camel-coat-top: #785440;
+  --camel-coat-bottom: #4c352e;
+  --camel-far: #352424;
+  --camel-highlight: #f5ecda;
 
   color-scheme: dark;
 }
@@ -530,6 +538,56 @@
     opacity: var(--desert-rim-opacity);
   }
 
+  /* Desert camel animations (daytime slow walk & nighttime sleep + zzz) */
+  .camel-static {
+    display: none;
+  }
+
+  .camel__leg,
+  .camel__neck,
+  .camel__tail,
+  .camel-sleep__breath,
+  .camel-zzz {
+    transform-origin: 0 0;
+  }
+
+  .camel__leg {
+    animation: camel-step 1.35s ease-in-out infinite;
+  }
+  .camel__leg--fr {
+    animation-delay: 0s;
+  }
+  .camel__leg--fl {
+    animation-delay: -0.675s;
+  }
+  .camel__leg--bl {
+    animation-delay: -0.22s;
+  }
+  .camel__leg--br {
+    animation-delay: -0.9s;
+  }
+
+  .camel__neck {
+    animation: camel-bob 1.35s ease-in-out infinite;
+  }
+
+  .camel__tail {
+    animation: camel-tail 2.4s ease-in-out infinite;
+  }
+
+  .camel-sleep__breath {
+    animation: camel-breath 4.2s ease-in-out infinite;
+  }
+
+  .camel-zzz {
+    fill: var(--text);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-style: italic;
+    opacity: 0;
+    animation: camel-zzz 4.8s ease-in-out var(--zzz-delay, 0s) infinite;
+  }
+
   /* Subtle sun-lit sand motes drifting gently above the dune crests */
   .sand-mote {
     position: absolute;
@@ -558,6 +616,23 @@
     }
     .sand-mote {
       display: none;
+    }
+    .camel-motion {
+      display: none;
+    }
+    .camel-static {
+      display: inline;
+    }
+    .camel__leg,
+    .camel__neck,
+    .camel__tail,
+    .camel-sleep__breath {
+      animation: none;
+    }
+    .camel-zzz {
+      animation: none;
+      opacity: 0.7;
+      transform: translate(6px, -14px);
     }
   }
 }
@@ -611,5 +686,63 @@
   85% {
     opacity: 0;
     transform: translate(18px, -10px) scale(1);
+  }
+}
+
+@keyframes camel-step {
+  0%,
+  100% {
+    transform: rotate(-17deg);
+  }
+  50% {
+    transform: rotate(17deg);
+  }
+}
+
+@keyframes camel-bob {
+  0%,
+  100% {
+    transform: rotate(-1.8deg);
+  }
+  50% {
+    transform: rotate(2.2deg);
+  }
+}
+
+@keyframes camel-tail {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes camel-breath {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.045);
+  }
+}
+
+@keyframes camel-zzz {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.55);
+  }
+  22% {
+    opacity: 0.9;
+  }
+  65% {
+    opacity: 0.65;
+    transform: translate(5px, -18px) scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(11px, -32px) scale(1.12);
   }
 }

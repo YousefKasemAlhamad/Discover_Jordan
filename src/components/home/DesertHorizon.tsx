@@ -1,3 +1,5 @@
+import { DesertCamels } from "./DesertCamels";
+
 /**
  * Shared Wadi Rum desert horizon peeking subtly along the bottom of the hero
  * in BOTH light mode (golden morning sun) and dark mode (moonlit sandstone).
@@ -333,6 +335,9 @@ export function DesertHorizon() {
         <path d="M 1585 58 C 1636 74, 1554 100, 1638 130" />
         <path d="M 2230 62 C 2278 77, 2202 102, 2280 130" />
       </g>
+
+      {/* Camel: walking slowly by day, sleeping with floating zzz by night */}
+      <DesertCamels />
 
       {/* 4. Low foreground sand swell + seamless dissolve into --background */}
       <path
