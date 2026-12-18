@@ -1,8 +1,8 @@
 import type { Place } from "@/types/place";
 
 /**
- * The 8 iconic destinations featured in Discover Jordan.
- * `coverImage` is intentionally empty until Cloudflare media links are added.
+ * The 8 iconic destinations featured in Discover Jordan,
+ * with cover images hosted on Cloudflare R2.
  */
 export const places: Place[] = [
   {
@@ -44,7 +44,8 @@ export const places: Place[] = [
     governorate: "Balqa & Madaba",
     shortDescription:
       "Float effortlessly in mineral-rich waters at the lowest point on Earth, framed by golden cliffs and healing black mud.",
-    coverImage: "",
+    coverImage:
+      "https://pub-c9783e5602224308ad693dd86c0c0ed0.r2.dev/Dead-Sea.webp",
     coverImageAlt: "Salt formations along the calm shore of the Dead Sea",
     coordinates: { lat: 31.559, lng: 35.4732 },
   },
@@ -54,7 +55,8 @@ export const places: Place[] = [
     governorate: "Ajloun",
     shortDescription:
       "Discover the 12th-century Ajloun Castle crowning green hills of oak and pine forest in Jordan's lush, cool north.",
-    coverImage: "",
+    coverImage:
+      "https://pub-c9783e5602224308ad693dd86c0c0ed0.r2.dev/ajloun.webp",
     coverImageAlt: "Ajloun Castle overlooking forested hills",
     coordinates: { lat: 32.3255, lng: 35.7272 },
   },
@@ -64,7 +66,8 @@ export const places: Place[] = [
     governorate: "Irbid",
     shortDescription:
       "Admire the black-basalt ruins of ancient Gadara, with sweeping views over the Sea of Galilee and the Jordan Valley.",
-    coverImage: "",
+    coverImage:
+      "https://pub-c9783e5602224308ad693dd86c0c0ed0.r2.dev/Umm-Qais-Jordan.webp",
     coverImageAlt: "Basalt columns of ancient Gadara at Umm Qais",
     coordinates: { lat: 32.6556, lng: 35.687 },
   },
@@ -74,7 +77,8 @@ export const places: Place[] = [
     governorate: "Balqa",
     shortDescription:
       "Wander golden limestone lanes and Ottoman-era mansions in a UNESCO-listed city celebrated for tolerance and hospitality.",
-    coverImage: "",
+    coverImage:
+      "https://pub-c9783e5602224308ad693dd86c0c0ed0.r2.dev/As%20Salt.webp",
     coverImageAlt: "Golden limestone houses stacked on the hills of As-Salt",
     coordinates: { lat: 32.0392, lng: 35.7272 },
   },
@@ -84,7 +88,8 @@ export const places: Place[] = [
     governorate: "Amman",
     shortDescription:
       "Experience Jordan's vibrant capital, where the ancient Citadel and Roman Theatre meet buzzing souks and modern cafés.",
-    coverImage: "",
+    coverImage:
+      "https://pub-c9783e5602224308ad693dd86c0c0ed0.r2.dev/romisches-theater-amman.webp",
     coverImageAlt: "The Roman Theatre in downtown Amman",
     coordinates: { lat: 31.9539, lng: 35.9106 },
   },
