@@ -65,10 +65,10 @@ export const places: Place[] = [
     name: "Umm Qais",
     governorate: "Irbid",
     shortDescription:
-      "Admire the black-basalt ruins of ancient Gadara, with sweeping views over the Sea of Galilee and the Jordan Valley.",
+      "Admire the black-basalt ruins of ancient Jadara, with sweeping views over the Sea of Galilee and the Jordan Valley.",
     coverImage:
       "https://pub-c9783e5602224308ad693dd86c0c0ed0.r2.dev/Umm-Qais-Jordan.webp",
-    coverImageAlt: "Basalt columns of ancient Gadara at Umm Qais",
+    coverImageAlt: "Basalt columns of ancient Jadara at Umm Qais",
     coordinates: { lat: 32.6556, lng: 35.687 },
   },
   {
