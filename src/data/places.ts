@@ -33,7 +33,8 @@ export const places: Place[] = [
     governorate: "Aqaba",
     shortDescription:
       "Explore the Valley of the Moon — red dunes, towering sandstone mountains and star-filled Bedouin nights in the desert.",
-    coverImage: "",
+    coverImage:
+      "https://pub-c9783e5602224308ad693dd86c0c0ed0.r2.dev/wadiRum.webp",
     coverImageAlt: "Red sand dunes and sandstone mountains in Wadi Rum",
     coordinates: { lat: 29.5764, lng: 35.4195 },
   },
