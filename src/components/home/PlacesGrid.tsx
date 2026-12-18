@@ -8,7 +8,7 @@ interface PlacesGridProps {
 
 /**
  * Responsive destinations grid (Server Component).
- * 1 column on mobile · 2 × 4 on tablets · 4 × 2 on large desktops.
+ * 1 column on mobile · 2 columns × 4 rows from tablet up through desktop.
  */
 export function PlacesGrid({ places }: PlacesGridProps) {
   return (
@@ -25,10 +25,10 @@ export function PlacesGrid({ places }: PlacesGridProps) {
         description="Ancient cities, desert valleys, green forests and the lowest point on Earth — each destination tells its own chapter of Jordan's story."
       />
 
-      <ul className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+      <ul className="mx-auto mt-14 grid max-w-5xl grid-cols-1 gap-7 md:grid-cols-2 lg:gap-8">
         {places.map((place, index) => (
           <li key={place.slug}>
-            <PlaceCard place={place} priority={index < 4} />
+            <PlaceCard place={place} priority={index < 2} />
           </li>
         ))}
       </ul>

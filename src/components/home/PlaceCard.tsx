@@ -20,14 +20,14 @@ export function PlaceCard({ place, priority = false }: PlaceCardProps) {
       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lift"
     >
       {/* Cover */}
-      <div className="relative aspect-[4/3] overflow-hidden">
+      <div className="relative aspect-[16/10] overflow-hidden">
         {imageUrl ? (
           <Image
             src={imageUrl}
             alt={place.coverImageAlt ?? place.name}
             fill
             priority={priority}
-            sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
+            sizes="(min-width: 768px) 50vw, 100vw"
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
@@ -36,7 +36,7 @@ export function PlaceCard({ place, priority = false }: PlaceCardProps) {
       </div>
 
       {/* Body */}
-      <div className="flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col p-6">
         <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-secondary/10 px-2.5 py-1 text-xs font-semibold text-secondary">
           <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
           {place.governorate}
