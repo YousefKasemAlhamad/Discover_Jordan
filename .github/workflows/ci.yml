@@ -23,7 +23,6 @@ jobs:
 
     env:
       NEXT_TELEMETRY_DISABLED: "1"
-      NEXT_PUBLIC_MEDIA_URL: ${{ vars.NEXT_PUBLIC_MEDIA_URL }}
 
     steps:
       - name: Checkout repository
