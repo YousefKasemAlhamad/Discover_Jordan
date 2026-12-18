@@ -19,13 +19,13 @@ export function Navbar() {
         <Link
           href="/"
           className="group flex items-center gap-2.5 rounded-lg"
-          aria-label="Visit Jordan — home"
+          aria-label="Discover Jordan — home"
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-soft transition-transform duration-300 group-hover:rotate-12">
             <Compass className="h-5 w-5" aria-hidden="true" />
           </span>
           <span className="font-display text-xl font-bold tracking-tight text-text">
-            Visit <span className="text-primary">Jordan</span>
+            Discover <span className="text-primary">Jordan</span>
           </span>
         </Link>
 

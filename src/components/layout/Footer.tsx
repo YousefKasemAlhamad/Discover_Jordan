@@ -16,7 +16,7 @@ export function Footer() {
               <Compass className="h-5 w-5" aria-hidden="true" />
             </span>
             <span className="font-display text-xl font-bold tracking-tight text-text">
-              Visit <span className="text-primary">Jordan</span>
+              Discover <span className="text-primary">Jordan</span>
             </span>
           </Link>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
@@ -71,7 +71,7 @@ export function Footer() {
 
       <div className="border-t border-border">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-6 text-xs text-muted sm:flex-row sm:px-6 lg:px-8">
-          <p>&copy; {year} Visit Jordan. All rights reserved.</p>
+          <p>&copy; {year} Discover Jordan. All rights reserved.</p>
           <p>A University Multimedia Project</p>
         </div>
       </div>

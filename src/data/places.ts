@@ -1,7 +1,7 @@
 import type { Place } from "@/types/place";
 
 /**
- * The 8 iconic destinations featured in Visit Jordan.
+ * The 8 iconic destinations featured in Discover Jordan.
  * `coverImage` is intentionally empty until Cloudflare media links are added.
  */
 export const places: Place[] = [

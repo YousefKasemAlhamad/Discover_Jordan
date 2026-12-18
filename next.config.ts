@@ -6,7 +6,7 @@ type RemotePattern = NonNullable<
 
 /**
  * Allow the custom media domain defined in NEXT_PUBLIC_MEDIA_URL
- * (e.g. https://media.visitjordan.example) to be optimized by next/image.
+ * (e.g. https://media.discoverjordan.example) to be optimized by next/image.
  */
 function getMediaHostPattern(): RemotePattern[] {
   const mediaUrl = process.env.NEXT_PUBLIC_MEDIA_URL;

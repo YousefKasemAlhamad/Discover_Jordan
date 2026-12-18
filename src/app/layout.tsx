@@ -19,8 +19,8 @@ const playfair = Playfair_Display({
 
 export const metadata: Metadata = {
   title: {
-    default: "Visit Jordan — 8 Iconic Destinations",
-    template: "%s | Visit Jordan",
+    default: "Discover Jordan — 8 Iconic Destinations",
+    template: "%s | Discover Jordan",
   },
   description:
     "A multimedia journey through Jordan's 8 iconic destinations: Petra, Jerash, Wadi Rum, the Dead Sea, Ajloun, Umm Qais, As-Salt and Amman.",
