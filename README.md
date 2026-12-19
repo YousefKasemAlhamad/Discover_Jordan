@@ -125,16 +125,151 @@ Discover_Jordan/
 
 ---
 
-## طريقة تشغيل المشروع محلياً
+## طريقة تشغيل المشروع بعد تنزيله من GitHub (شرح تفصيلي)
 
-1. **تثبيت الحزم:**
-   ```bash
-   npm install
-   ```
+هذا الدليل خطوة بخطوة لأي شخص بدّه يشغّل المشروع على جهازه لأول مرة، حتى لو ما عنده خبرة سابقة بـ `Next.js`.
 
-2. **تشغيل سيرفر التطوير:**
-   ```bash
-   npm run dev
-   ```
+### المتطلبات الأساسية (Prerequisites)
 
-3. افتح المتصفح على الرابط: **http://localhost:3000**
+قبل ما تبدأ، تأكد إنه البرامج التالية منزّلة على جهازك:
+
+| البرنامج | الإصدار المطلوب | رابط التنزيل | الفائدة |
+| :--- | :--- | :--- | :--- |
+| **Node.js** | `20.9` أو أحدث (يُفضّل `24 LTS`) | https://nodejs.org | تشغيل المشروع، ويجي معه `npm` تلقائياً |
+| **Git** | أي إصدار حديث | https://git-scm.com | تنزيل المشروع من GitHub (اختياري إذا رح تنزله كملف `ZIP`) |
+| **محرر أكواد** | — | https://code.visualstudio.com | مثل `VS Code` لفتح الملفات وتعديلها (اختياري) |
+
+للتأكد إنه البرامج منزّلة صح، افتح الـ **Terminal** (على ويندوز: `PowerShell` أو `Command Prompt`) واكتب:
+
+```bash
+node -v
+npm -v
+git -v
+```
+
+لازم يطلعلك رقم إصدار لكل أمر (مثلاً `v24.13.0`). إذا طلعلك خطأ زي `'node' is not recognized`، معناها البرنامج مش منزّل أو لازم تسكّر الـ Terminal وتفتحه من جديد بعد التنزيل.
+
+---
+
+### الخطوة 1: تنزيل المشروع من GitHub
+
+اختار **طريقة وحدة** من هدول:
+
+**الطريقة (أ) — باستخدام Git (موصى بها):**
+
+```bash
+git clone https://github.com/YousefKasemAlhamad/Discover_Jordan.git
+```
+
+**الطريقة (ب) — كملف ZIP بدون Git:**
+
+1. افتح صفحة المشروع: https://github.com/YousefKasemAlhamad/Discover_Jordan
+2. اضغط على الزر الأخضر **`Code`** ثم **`Download ZIP`**.
+3. فك الضغط عن الملف (`Extract All`) بأي مكان على جهازك.
+
+---
+
+### الخطوة 2: الدخول لمجلد المشروع
+
+```bash
+cd Discover_Jordan
+```
+
+> إذا نزّلته كـ ZIP، ممكن يكون اسم المجلد `Discover_Jordan-main`، فاكتب `cd Discover_Jordan-main` بدلها.
+> أو ببساطة: افتح المجلد في `VS Code` واستخدم الـ Terminal المدمج من القائمة `Terminal → New Terminal`.
+
+---
+
+### الخطوة 3: تثبيت الحزم (Dependencies)
+
+```bash
+npm install
+```
+
+- هذا الأمر بنزّل كل المكتبات اللي بيحتاجها المشروع (`Next.js`، `React`، `Tailwind CSS`...) داخل مجلد اسمه `node_modules`.
+- بحتاج **اتصال إنترنت**، وممكن ياخذ من دقيقة لعدة دقائق أول مرة.
+- بتنفّذ هاي الخطوة **مرة وحدة بس** (أو كل ما يتغيّر ملف `package.json`).
+
+---
+
+### الخطوة 4 (اختيارية): إعداد متغيرات البيئة
+
+المشروع **بشتغل مباشرة بدون أي إعدادات إضافية**، لأنه روابط الصور مكتوبة كاملة داخل البيانات.
+لكن إذا بدك تربطه بحساب `Cloudflare R2` خاص فيك، انسخ ملف المثال:
+
+```bash
+# على ويندوز (PowerShell)
+Copy-Item .env.example .env.local
+
+# على macOS / Linux
+cp .env.example .env.local
+```
+
+ثم افتح `.env.local` وحط رابط الـ bucket تبعك:
+
+```env
+NEXT_PUBLIC_MEDIA_URL=https://pub-xxxxxxxxxxxx.r2.dev
+```
+
+---
+
+### الخطوة 5: تشغيل المشروع
+
+```bash
+npm run dev
+```
+
+لما يشتغل بنجاح رح يطلعلك شي زي هيك:
+
+```text
+▲ Next.js 16.x (Turbopack)
+- Local:         http://localhost:3000
+✓ Ready in 1000ms
+```
+
+---
+
+### الخطوة 6: فتح الموقع في المتصفح
+
+افتح المتصفح وروح على الرابط: **http://localhost:3000**
+
+- أي تعديل بتعمله على الملفات بيظهر **تلقائياً** بالمتصفح بدون ما تعيد التشغيل (`Hot Reload`).
+- لإيقاف السيرفر: ارجع للـ Terminal واضغط **`Ctrl + C`**.
+- لتشغيله مرة ثانية لاحقاً: بس ادخل لمجلد المشروع واكتب `npm run dev` (ما في داعي تعيد `npm install`).
+
+---
+
+### أوامر مفيدة أخرى
+
+| الأمر | الوظيفة |
+| :--- | :--- |
+| `npm run dev` | تشغيل نسخة التطوير على `http://localhost:3000` |
+| `npm run build` | بناء نسخة الإنتاج (Production) المحسّنة |
+| `npm run start` | تشغيل نسخة الإنتاج بعد تنفيذ `npm run build` |
+| `npm run typecheck` | فحص أخطاء `TypeScript` بدون تشغيل الموقع |
+
+---
+
+### حل المشاكل الشائعة (Troubleshooting)
+
+| المشكلة | الحل |
+| :--- | :--- |
+| `'npm' is not recognized` أو `command not found` | `Node.js` مش منزّل، أو لازم تسكّر الـ Terminal وتفتحه من جديد بعد تنزيله. |
+| `Port 3000 is in use` | في برنامج ثاني (أو نسخة ثانية من المشروع) شغّال على نفس المنفذ. سكّره، أو افتح الرابط اللي بيقترحه Next.js (مثلاً `http://localhost:3001`). |
+| `Another next dev server is already running` | المشروع شغّال أصلاً بنافذة ثانية؛ افتح `http://localhost:3000` مباشرة، أو سكّر النسخة القديمة بأمر `taskkill /PID <رقم> /F` اللي بيظهرلك بالرسالة. |
+| خطأ بإصدار Node مثل `Node.js version >= 20.9.0 is required` | حدّث `Node.js` لآخر إصدار `LTS` من https://nodejs.org. |
+| أخطاء غريبة أثناء `npm install` | احذف مجلد `node_modules` وملف `.next` ثم أعد تنفيذ `npm install`. |
+| الصور ما بتظهر | تأكد إنك متصل بالإنترنت، لأنه الصور مستضافة على `Cloudflare R2`. |
+| خطأ `running scripts is disabled on this system` بـ PowerShell | نفّذ مرة وحدة: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` ثم أعد المحاولة، أو استخدم `Command Prompt` بدل PowerShell. |
+
+---
+
+### ملخص سريع
+
+```bash
+git clone https://github.com/YousefKasemAlhamad/Discover_Jordan.git
+cd Discover_Jordan
+npm install
+npm run dev
+# ثم افتح http://localhost:3000
+```
