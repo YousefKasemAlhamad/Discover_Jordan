@@ -15,7 +15,7 @@ export interface TeamMember {
 export const teamMembers: TeamMember[] = [
   {
     id: "member-1",
-    name: "Team Member 01",
+    name: "Yousef Al Hamad",
     role: "Frontend & Architecture",
     contribution:
       "Built the application structure, routing, theme system, and automated quality checks.",
