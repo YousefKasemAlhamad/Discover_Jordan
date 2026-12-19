@@ -45,7 +45,7 @@ export const contactChannels: ContactChannel[] = [
   {
     id: "location",
     badge: "Academic Project",
-    title: "Amman, Jordan",
+    title: "Irbid, Jordan",
     description:
       "Developed collaboratively by a team of four university students for a Multimedia course.",
     value: "Meet the Four-Student Team",
