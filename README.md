@@ -69,13 +69,26 @@
 
 ```text
 Discover_Jordan/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── public/
+│   └── logo.png
+├── .env.example
+├── .gitignore
+├── AGENTS.md
 ├── next.config.ts
 ├── package.json
-├── tsconfig.json
+├── package-lock.json
 ├── postcss.config.mjs
-├── .env.example
+├── tsconfig.json
+├── README.md
 └── src/
     ├── app/
+    │   ├── about/
+    │   │   └── page.tsx
+    │   ├── contact/
+    │   │   └── page.tsx
     │   ├── globals.css
     │   ├── layout.tsx
     │   └── page.tsx
@@ -99,8 +112,10 @@ Discover_Jordan/
     │   └── ui/
     │       └── SectionHeading.tsx
     ├── data/
+    │   ├── contact.ts
     │   ├── navigation.ts
-    │   └── places.ts
+    │   ├── places.ts
+    │   └── team.ts
     ├── lib/
     │   └── media.ts
     └── types/
@@ -111,15 +126,23 @@ Discover_Jordan/
 
 | المسار | الوظيفة |
 | :--- | :--- |
+| `.github/workflows/ci.yml` | فحص تلقائي (`CI`) على GitHub Actions مع كل `push` أو `pull request`: يثبّت الحزم، يفحص أنواع `TypeScript`، ويبني نسخة الإنتاج للتأكد إنه المشروع سليم. |
+| `public/` | الملفات الثابتة اللي بتنعرض مباشرة، مثل شعار الموقع `logo.png` المستخدم في الهيدر والفوتر. |
+| `.env.example` | مثال لمتغيرات البيئة (`NEXT_PUBLIC_MEDIA_URL`)؛ يُنسخ إلى `.env.local` عند الحاجة. |
+| `.gitignore` | الملفات والمجلدات اللي ما بتنرفع على GitHub (مثل `node_modules` و `.next` و `.env.local`). |
+| `AGENTS.md` | تعليمات لأدوات الذكاء الاصطناعي حول إصدار Next.js المستخدم بالمشروع. |
+| `package.json` / `package-lock.json` | قائمة الحزم وأوامر التشغيل (`dev`، `build`، `start`، `typecheck`) مع تثبيت إصداراتها بدقة. |
 | `next.config.ts` | إعدادات Next.js والسماح بتحميل وتحسين الصور الخارجية من `Cloudflare R2`. |
 | `src/app/globals.css` | تعريف متغيرات ألوان الوضعين الفاتح والداكن وحركات الـ CSS (النجوم، الشهب، الشمس، الغيوم، والجمل). |
 | `src/app/layout.tsx` | القالب العام للموقع؛ يربط الخطوط و `ThemeProvider` والهيدر والفوتر حول كل الصفحات. |
 | `src/app/page.tsx` | الصفحة الرئيسية وتجمع المشهد المتحرك العلوي، شبكة الوجهات، وقسم الخريطة. |
+| `src/app/about/page.tsx` | صفحة **About Us** (`/about`): نبذة عن المشروع ورسالته، وقسم **Our Team** (`/about#team`) لعرض أعضاء الفريق الأربعة بشبكة `2 × 2`. |
+| `src/app/contact/page.tsx` | صفحة **Contact Us** (`/contact`): بطاقات التواصل (البريد، GitHub، Discord، والموقع `Irbid, Jordan`) بشبكة `2 × 2`. |
 | `src/components/home/` | مكوّنات الصفحة الرئيسية: سماء النهار (`DaySky`)، سماء الليل والهلال (`StarField`)، صحراء وادي رم المشتركة (`DesertHorizon`)، الجمل المتحرك/النائم (`DesertCamels`)، شبكة البطاقات (`PlacesGrid` و `PlaceCard`)، وقسم الخريطة (`MapSection`). |
 | `src/components/layout/` | عناصر التخطيط الثابتة: `Navbar`، قائمة الموبايل `MobileMenu`، زر الوضع الليلي/النهاري `ThemeToggle`، و `Footer`. |
 | `src/components/providers/` | يحتوي `ThemeProvider.tsx` المسؤول عن تفعيل الوضع الفاتح والداكن عبر `next-themes`. |
 | `src/components/ui/` | مكوّنات واجهة قابلة لإعادة الاستخدام مثل عنوان الأقسام الموحّد `SectionHeading.tsx`. |
-| `src/data/` | بيانات الوجهات الثمانية وصورها وإحداثياتها (`places.ts`) وروابط التنقل (`navigation.ts`). |
+| `src/data/` | بيانات الموقع: الوجهات الثمانية وصورها وإحداثياتها (`places.ts`)، روابط التنقل في الهيدر والفوتر (`navigation.ts`)، أعضاء الفريق وأدوارهم (`team.ts`)، وقنوات التواصل (`contact.ts`). |
 | `src/lib/media.ts` | دالة مساعدة لتجهيز روابط الصور من Cloudflare ودعم التحويلات. |
 | `src/types/place.ts` | تعريفات TypeScript لبيانات الوجهة السياحية والمحافظات (جاهزة للتوسّع لصفحات التفاصيل والصوت والمعرض والفيديو). |
 
