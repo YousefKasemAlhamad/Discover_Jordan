@@ -48,4 +48,6 @@ export interface Place {
   gallery?: string[];
   /** YouTube video ID for the embedded video */
   youtubeId?: string;
+  /** Google Maps Street View 360° embed URL for the interactive map viewer */
+  streetViewUrl?: string;
 }

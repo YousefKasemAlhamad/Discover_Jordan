@@ -28,6 +28,8 @@ export const places: Place[] = [
       
     ],
     youtubeId: "YKk-JGeU_yY",
+    streetViewUrl:
+      "https://www.google.com/maps/embed?pb=!4v1798313663613!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJREVxN1daMkFF!2m2!1d30.32845441867348!2d35.44436223716296!3f205.06568376636807!4f33.093811342104615!5f0.7820865974627469",
   },
   {
     slug: "jerash",
@@ -50,6 +52,8 @@ gallery: [
   "/images/jerash/jerash-city.webp",
 ],
 youtubeId: "kUzsWjxFPr4",
+    streetViewUrl:
+      "https://www.google.com/maps/embed?pb=!4v1798311872139!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJQzIycDI5VGc.!2m2!1d32.28119716225417!2d35.89255900045712!3f215.90653240748063!4f-3.178417146302877!5f0.7411270453531741",
   },
   {
     slug: "wadi-rum",
@@ -73,6 +77,8 @@ gallery: [
 
 ],
 youtubeId: "rJ3GD_T1JE8",
+    streetViewUrl:
+      "https://www.google.com/maps/embed?pb=!4v1798313412144!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJQ2tfYy0xUFE.!2m2!1d29.53467003160336!2d35.40791000569853!3f7.293838627528874!4f10.327315962725308!5f0.4000000000000002",
   },
   {
     slug: "dead-sea",
@@ -96,6 +102,8 @@ gallery: [
 
 ],
 youtubeId: "gJwfWsvzKmw",
+    streetViewUrl:
+      "https://www.google.com/maps/embed?pb=!4v1798312599861!6m8!1m7!1sj34nMKJMp3nnw6CYfqmQrw!2m2!1d31.67823020874371!2d35.57633763413831!3f233.2425346264955!4f6.156615466745734!5f0.7820865974627469",
   },
   {
     slug: "ajloun",
@@ -118,6 +126,8 @@ gallery: [
   "/images/ajloun/ajloun-6.webp",
 ],
 youtubeId: "sOuxXmZ81Hc",
+    streetViewUrl:
+      "https://www.google.com/maps/embed?pb=!4v1798313055496!6m8!1m7!1sGbCgQlmHVQgAAAQfDjrsOA!2m2!1d32.32511183201393!2d35.72764600949359!3f220.26801331682424!4f-5.231311811297246!5f0.4000000000000002",
   },
   {
     slug: "umm-qais",
@@ -140,6 +150,8 @@ gallery: [
   "/images/umm-qais/umm-qais-6.webp",
 ],
 youtubeId: "l1AvSQNZrK4",
+    streetViewUrl:
+      "https://www.google.com/maps/embed?pb=!4v1798313571809!6m8!1m7!1sndZA9n8KSbwTnuht1-5CuA!2m2!1d32.65637869125388!2d35.67763492467414!3f92.24134605294958!4f4.4083907890900775!5f0.7820865974627469",
   },
   {
     slug: "as-salt",
@@ -162,6 +174,8 @@ gallery: [
   "/images/as-salt/as-salt-6.webp",
 ],
 youtubeId: "k8uOgJwmgps",
+    streetViewUrl:
+      "https://www.google.com/maps/embed?pb=!4v1798312853072!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJRGg1OGY3S2c.!2m2!1d32.0382095678498!2d35.72908805723254!3f181.22142869785444!4f7.327275618384377!5f0.7820865974627469",
   },
   {
     slug: "amman",
@@ -185,6 +199,8 @@ gallery: [
 
 ],
 youtubeId: "fyeN5Pm8fuA",
+    streetViewUrl:
+      "https://www.google.com/maps/embed?pb=!4v1798313736714!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJREVzcmpFMmdF!2m2!1d31.95153397237788!2d35.9393270286747!3f142.01371072265718!4f2.305300024394029!5f0.7820865974627469",
   },
 ];
 

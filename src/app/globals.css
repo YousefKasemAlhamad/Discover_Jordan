@@ -48,6 +48,21 @@
   --camel-far: #693319;
   --camel-highlight: #eba26a;
 
+  /* Interactive Jordan map — warm sunlit cartography */
+  --map-canvas-top: #f8f2e8;
+  --map-canvas-bottom: #efe3d0;
+  --map-land-top: #f7e6ce;
+  --map-land-mid: #f0d6b4;
+  --map-land-bottom: #e7bf93;
+  --map-north-tint: #4a6b46;
+  --map-border: #c5865c;
+  --map-gov-stroke: #b9825c;
+  --map-gov-active: #b84a27;
+  --map-water: #84b0ba;
+  --map-water-stroke: #5c8d99;
+  --map-trail: #b84a27;
+  --map-compass: #8b6c58;
+
   color-scheme: light;
 }
 
@@ -91,6 +106,21 @@
   --camel-coat-bottom: #4c352e;
   --camel-far: #352424;
   --camel-highlight: #f5ecda;
+
+  /* Interactive Jordan map — moonlit night atlas */
+  --map-canvas-top: #0f1522;
+  --map-canvas-bottom: #161f33;
+  --map-land-top: #232f46;
+  --map-land-mid: #1d273c;
+  --map-land-bottom: #172032;
+  --map-north-tint: #7fa677;
+  --map-border: #51668a;
+  --map-gov-stroke: #394865;
+  --map-gov-active: #e87a54;
+  --map-water: #1f485e;
+  --map-water-stroke: #38718e;
+  --map-trail: #e87a54;
+  --map-compass: #7b8ba8;
 
   color-scheme: dark;
 }
@@ -744,5 +774,149 @@
   100% {
     opacity: 0;
     transform: translate(11px, -32px) scale(1.12);
+  }
+}
+
+/* ------------------------------------------------------------------
+ * Interactive Jordan Map (Home `#map` section)
+ * Pure CSS GPU-composited animations (`transform`, `opacity`, `stroke-dashoffset`)
+ * ------------------------------------------------------------------ */
+@layer components {
+  .jordan-map-stage {
+    position: relative;
+    contain: layout style;
+    background:
+      radial-gradient(
+        circle at 26% 36%,
+        color-mix(in srgb, var(--primary) 9%, transparent) 0%,
+        transparent 56%
+      ),
+      linear-gradient(
+        155deg,
+        var(--map-canvas-top) 0%,
+        var(--map-canvas-bottom) 100%
+      );
+  }
+
+  /* Subtle cartographic dot grid */
+  .jordan-map-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--map-compass) 26%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 24px 24px;
+    mask-image: radial-gradient(
+      ellipse 78% 78% at 50% 50%,
+      #000 45%,
+      transparent 100%
+    );
+  }
+
+  .jordan-map__outline {
+    stroke-dasharray: 2150;
+    stroke-dashoffset: 2150;
+  }
+
+  .jordan-map--revealed .jordan-map__outline {
+    animation: map-border-draw 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .jordan-map__trail {
+    opacity: 0;
+    transition: opacity 0.65s ease 0.45s;
+  }
+
+  .jordan-map--revealed .jordan-map__trail {
+    opacity: 0.72;
+  }
+
+  .jordan-map__pin {
+    opacity: 0;
+    transform: translate(-50%, -100%) translateY(-12px) scale(0.78);
+  }
+
+  .jordan-map--revealed .jordan-map__pin {
+    animation: map-pin-drop 0.52s cubic-bezier(0.34, 1.56, 0.64, 1)
+      var(--pin-delay, 0ms) forwards;
+  }
+
+  .jordan-map__pulse {
+    animation: map-pin-pulse 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+    will-change: transform, opacity;
+  }
+
+  .jordan-map--paused .jordan-map__pulse {
+    animation-play-state: paused;
+  }
+
+  .jordan-map__card-enter {
+    animation: map-card-fade 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .jordan-map__outline {
+      stroke-dasharray: none;
+      stroke-dashoffset: 0;
+      animation: none !important;
+    }
+    .jordan-map__trail {
+      opacity: 0.72;
+      transition: none;
+    }
+    .jordan-map__pin {
+      opacity: 1;
+      transform: translate(-50%, -100%);
+      animation: none !important;
+    }
+    .jordan-map__pulse {
+      animation: none;
+      opacity: 0.3;
+    }
+    .jordan-map__card-enter {
+      animation: none;
+    }
+  }
+}
+
+@keyframes map-border-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes map-pin-drop {
+  to {
+    opacity: 1;
+    transform: translate(-50%, -100%) translateY(0) scale(1);
+  }
+}
+
+@keyframes map-pin-pulse {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(2.35);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.35);
+    opacity: 0;
+  }
+}
+
+@keyframes map-card-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
