@@ -68,8 +68,8 @@
    - **معرض الصور التفاعلي (`PlaceGallery`):** يضم **48 صورة محلية بصيغة `WebP`** (6 صور لكل وجهة داخل `public/images/`) مع عارض مكبّر (`Lightbox`) يدعم التنقل بالأسهم ولوحة المفاتيح (`Esc` / `ArrowLeft` / `ArrowRight`)، السحب بالإصبع على الموبايل، وشريط صور مصغّرة.
    - **فيديوهات يوتيوب (`YouTubeEmbed`):** تضمين فيديو تعريفي لكل وجهة بتحميل كسول (`Lazy Loading` عبر `IntersectionObserver`) للحفاظ على سرعة التنقل بين الصفحات.
 6. **صفحات التعريف والفريق والتواصل (`/about` و `/contact`):**
-   - **صفحة About Us (`/about`):** نبذة عن المشروع ورسالته، وقسم **Our Team** (`/about#team`) لعرض أعضاء الفريق الأربعة وأدوارهم ومساهماتهم بشبكة `2 × 2`.
-   - **صفحة Contact Us (`/contact`):** شبكة بطاقات تواصل `2 × 2` تدعم تعدد الروابط داخل البطاقة الواحدة (البريد الإلكتروني، روابط حسابات `GitHub` للفريق، سيرفر `Discord`، وموقع المشروع الجامعي `Irbid, Jordan`).
+   - **صفحة About Us (`/about`):** مشهد كرتوني مرسوم بـ SVG + CSS نقي (`0 KB JS`) يجمع **خزنة البتراء** (مع شموع «البتراء ليلاً» في الوضع الداكن)، **منطاد وادي رم الطائر**، سرب طيور محلّقة، و**قلعة عجلون وأعمدة جرش** فوق التلال الزيتية (بنوافذ مضاءة ليلاً)، مع نبذة عن المشروع وقسم **Our Team** (`/about#team`) لأعضاء الفريق الأربعة بشبكة `2 × 2`.
+   - **صفحة Contact Us (`/contact`):** مشهد كرتوني مرسوم بـ SVG + CSS نقي يضم **طائرات ورقية تحلّق** على مسارات مقوّسة، **ظرف رسائل مجنّح**، **خيمة ضيافة أردنية بدلة قهوة عربية متصاعد منها البخار** (مع نار مخيم وفانوس مضيء ليلاً)، و**صندوق بريد كرتوني** فوق تلال إربد الزيتية، مع شبكة بطاقات تواصل `2 × 2`.
 7. **الجودة والتحقق التلقائي (`CI`):**
    - إعداد `GitHub Actions` (`.github/workflows/ci.yml`) لتثبيت الحزم، فحص أنواع `TypeScript`، وبناء نسخة الإنتاج تلقائياً مع كل `push` أو `pull request`.
 
@@ -117,6 +117,10 @@ Discover_Jordan/
     │   ├── loading.tsx
     │   └── page.tsx
     ├── components/
+    │   ├── about/
+    │   │   └── AboutHeroArt.tsx
+    │   ├── contact/
+    │   │   └── ContactHeroArt.tsx
     │   ├── home/
     │   │   ├── HeroSection.tsx
     │   │   ├── DaySky.tsx
@@ -170,6 +174,8 @@ Discover_Jordan/
 | `src/app/contact/page.tsx` | صفحة **Contact Us** (`/contact`): بطاقات التواصل (البريد، روابط GitHub المتعددة، Discord، والموقع `Irbid, Jordan`) بشبكة `2 × 2`. |
 | `src/app/places/[slug]/page.tsx` | صفحة تفاصيل كل وجهة (`/places/[slug]`): تعرض المحافظة، صورة الغلاف، الوصف الكامل، معرض الصور، وفيديو يوتيوب، وتُبنى بشكل ستاتيك عبر `generateStaticParams`. |
 | `src/app/places/[slug]/loading.tsx` | شاشة تحميل هيكلية (`Skeleton`) مخصّصة لصفحة تفاصيل الوجهة. |
+| `src/components/about/` | المشهد الكرتوني المرسوم لصفحة About Us (`AboutHeroArt.tsx`: البتراء، منطاد، وقلعة عجلون ليلاً ونهاراً) بـ SVG و CSS نقي. |
+| `src/components/contact/` | المشهد الكرتوني المرسوم لصفحة Contact Us (`ContactHeroArt.tsx`: طائرات ورقية، ظرف مجنّح، خيمة ضيافة ودلة قهوة، وصندوق بريد في إربد) بـ SVG و CSS نقي. |
 | `src/components/home/` | مكوّنات الصفحة الرئيسية: سماء النهار (`DaySky`)، سماء الليل والهلال (`StarField`)، صحراء وادي رم المشتركة (`DesertHorizon`)، الجمل المتحرك/النائم (`DesertCamels`)، شبكة البطاقات (`PlacesGrid` و `PlaceCard`)، وخريطة الأردن التفاعلية مع عارض الـ `360°` (`JordanMap` و `StreetViewModal` و `MapSection`). |
 | `src/components/layout/` | عناصر التخطيط الثابتة: `Navbar`، قائمة الموبايل `MobileMenu`، زر الوضع الليلي/النهاري `ThemeToggle`، و `Footer`. |
 | `src/components/providers/` | يحتوي `ThemeProvider.tsx` المسؤول عن تفعيل الوضع الفاتح والداكن عبر `next-themes`. |

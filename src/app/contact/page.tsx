@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Mail, MapPin } from "lucide-react";
+import { ContactHeroArt } from "@/components/contact/ContactHeroArt";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { contactChannels, type ContactChannel } from "@/data/contact";
 
@@ -10,9 +10,6 @@ export const metadata: Metadata = {
   description:
     "Get in touch with the Discover Jordan student team via email, GitHub, or Discord.",
 };
-
-const HERO_IMAGE =
-  "https://pub-c9783e5602224308ad693dd86c0c0ed0.r2.dev/Dead-Sea.webp";
 
 function ChannelIcon({ id }: { id: ContactChannel["id"] }) {
   switch (id) {
@@ -52,35 +49,26 @@ function ChannelIcon({ id }: { id: ContactChannel["id"] }) {
 export default function ContactPage() {
   return (
     <>
-      {/* ---- Hero Section ----------------------------------------------- */}
+      {/* ---- Cartoon Hospitality & Flying Messages Hero (Pure SVG + CSS) --- */}
       <section
         aria-labelledby="contact-hero-title"
-        className="relative isolate overflow-hidden border-b border-border"
+        className="relative isolate flex min-h-[380px] items-center overflow-hidden border-b border-border sm:min-h-[420px] lg:min-h-[440px]"
       >
-        <div className="absolute inset-0 -z-10">
-          <Image
-            src={HERO_IMAGE}
-            alt="Calm mineral-rich waters and salt shores of the Dead Sea, Jordan"
-            fill
-            preload
-            sizes="100vw"
-            className="object-cover"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-b from-[#111622]/75 via-[#111622]/60 to-[#111622]/85"
-          />
-        </div>
+        <ContactHeroArt />
 
-        <div className="mx-auto flex max-w-4xl flex-col items-center px-4 py-24 text-center sm:px-6 sm:py-32 lg:px-8">
+        <div className="mx-auto flex max-w-4xl flex-col items-center px-4 py-20 text-center sm:px-6 lg:px-8">
           <h1
             id="contact-hero-title"
-            className="font-display text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl"
+            className="page-hero-enter font-display text-4xl font-bold tracking-tight text-text sm:text-5xl lg:text-6xl"
+            style={{ "--enter-delay": "0ms" } as React.CSSProperties}
           >
             Contact Us
           </h1>
 
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#F5F0E8]/90 sm:text-lg">
+          <p
+            className="page-hero-enter mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg"
+            style={{ "--enter-delay": "120ms" } as React.CSSProperties}
+          >
             Have questions, feedback, or ideas about Discover Jordan? Connect
             directly with our student team through any of the channels below.
           </p>
@@ -102,12 +90,12 @@ export default function ContactPage() {
         <ul className="mx-auto mt-14 grid max-w-4xl grid-cols-1 gap-7 sm:grid-cols-2 lg:gap-8">
           {contactChannels.map((channel) => {
             const cardClassName =
-              "group flex h-full flex-col rounded-2xl border border-border bg-surface p-7 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lift";
+              "group flex h-full flex-col rounded-2xl border border-border bg-surface p-7 shadow-soft transition-colors duration-200 hover:border-primary/35";
 
             const cardHeaderAndDescription = (
               <>
                 <div className="flex items-center justify-between gap-3">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-colors duration-200 group-hover:bg-primary group-hover:text-primary-foreground">
                     <ChannelIcon id={channel.id} />
                   </span>
                   <span className="inline-flex items-center rounded-full bg-secondary/10 px-3 py-1 text-xs font-semibold text-secondary">
@@ -136,19 +124,22 @@ export default function ContactPage() {
                           key={item.href}
                           href={item.href}
                           {...(item.external
-                            ? { target: "_blank", rel: "noopener noreferrer" }
+                            ? {
+                                target: "_blank",
+                                rel: "noopener noreferrer",
+                              }
                             : {})}
                           className="group/link inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
                         >
                           {item.label}
                           {item.external ? (
                             <ArrowUpRight
-                              className="h-4 w-4 transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                              className="h-4 w-4"
                               aria-hidden="true"
                             />
                           ) : (
                             <ArrowRight
-                              className="h-4 w-4 transition-transform duration-300 group-hover/link:translate-x-1"
+                              className="h-4 w-4"
                               aria-hidden="true"
                             />
                           )}
@@ -168,15 +159,9 @@ export default function ContactPage() {
                 <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-primary">
                   {channel.value}
                   {channel.external ? (
-                    <ArrowUpRight
-                      className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      aria-hidden="true"
-                    />
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   ) : (
-                    <ArrowRight
-                      className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-                      aria-hidden="true"
-                    />
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   )}
                 </span>
               </>

@@ -1161,3 +1161,311 @@
     transform: translateY(0);
   }
 }
+
+/* ------------------------------------------------------------------
+ * Cartoon Subpage Heroes (/about, /contact)
+ * 100% GPU-composited (`transform`, `opacity`)
+ * ------------------------------------------------------------------ */
+@layer components {
+  .page-hero-enter {
+    opacity: 0;
+    transform: translateY(16px);
+    animation: page-hero-rise 0.68s cubic-bezier(0.22, 1, 0.36, 1)
+      var(--enter-delay, 0ms) forwards;
+  }
+
+  /* ---- Shared Cartoon Subpage Hero Skies (Daytime / Wadi Rum Night) ---- */
+  .about-hero-bg {
+    background: linear-gradient(
+      to bottom,
+      #e6f0f0 0%,
+      #f6efe2 48%,
+      #faeedc 82%,
+      var(--background) 100%
+    );
+  }
+
+  .dark .about-hero-bg {
+    background: linear-gradient(
+      to bottom,
+      #0c1120 0%,
+      #121a2d 55%,
+      #182238 85%,
+      var(--background) 100%
+    );
+  }
+
+  .contact-hero-bg {
+    background: linear-gradient(
+      to bottom,
+      #e5eff1 0%,
+      #f4efe4 46%,
+      #f8edd9 82%,
+      var(--background) 100%
+    );
+  }
+
+  .dark .contact-hero-bg {
+    background: linear-gradient(
+      to bottom,
+      #0c1120 0%,
+      #131c30 55%,
+      #1a243b 85%,
+      var(--background) 100%
+    );
+  }
+
+  /* ---- Cartoon Scene Animations (GPU-only: transform & opacity) ---- */
+  .cartoon-cloud {
+    animation: cartoon-cloud-bob var(--cloud-dur, 8s) ease-in-out
+      var(--cloud-delay, 0s) infinite;
+  }
+
+  .cartoon-balloon {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: cartoon-balloon-bob 6.8s ease-in-out infinite;
+  }
+
+  .cartoon-flag {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: cartoon-flag-wave 2.6s ease-in-out infinite;
+  }
+
+  .cartoon-tree {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: cartoon-tree-sway var(--sway-dur, 5.4s) ease-in-out
+      var(--sway-delay, 0s) infinite;
+  }
+
+  .cartoon-candle {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: cartoon-candle-flicker var(--flicker-dur, 2.2s) ease-in-out
+      var(--flicker-delay, 0s) infinite;
+  }
+
+  .cartoon-bird__body {
+    animation: cartoon-bird-lift var(--flap-dur, 3.6s) ease-in-out
+      var(--flap-delay, 0s) infinite;
+  }
+
+  .cartoon-bird-static {
+    display: none;
+  }
+
+  .cartoon-star {
+    animation: twinkle var(--star-dur, 4.2s) ease-in-out
+      var(--star-delay, 0s) infinite;
+  }
+
+  .cartoon-envelope {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: cartoon-envelope-bob 4.4s ease-in-out infinite;
+  }
+
+  .cartoon-wing-l {
+    transform-box: fill-box;
+    transform-origin: right center;
+    animation: cartoon-wing-left 0.95s ease-in-out infinite;
+  }
+
+  .cartoon-wing-r {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: cartoon-wing-right 0.95s ease-in-out infinite;
+  }
+
+  .cartoon-lantern {
+    transform-box: fill-box;
+    transform-origin: center top;
+    animation: cartoon-lantern-swing 4.2s ease-in-out infinite;
+  }
+
+  .cartoon-steam {
+    animation: cartoon-steam-rise 3.4s ease-in-out var(--steam-delay, 0s)
+      infinite;
+  }
+
+  .cartoon-plane-static,
+  .cartoon-flag-static {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .page-hero-enter {
+      opacity: 1;
+      transform: none;
+      animation: none !important;
+    }
+    .cartoon-cloud,
+    .cartoon-balloon,
+    .cartoon-flag,
+    .cartoon-tree,
+    .cartoon-candle,
+    .cartoon-bird__body,
+    .cartoon-star,
+    .cartoon-envelope,
+    .cartoon-wing-l,
+    .cartoon-wing-r,
+    .cartoon-lantern,
+    .cartoon-steam {
+      animation: none !important;
+    }
+    .cartoon-plane-motion,
+    .cartoon-bird-motion,
+    .cartoon-flag-motion {
+      display: none;
+    }
+    .cartoon-plane-static,
+    .cartoon-bird-static,
+    .cartoon-flag-static {
+      display: inline;
+    }
+  }
+}
+
+@keyframes page-hero-rise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cartoon-cloud-bob {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(10px, -5px);
+  }
+}
+
+@keyframes cartoon-balloon-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-13px) rotate(2.5deg);
+  }
+}
+
+@keyframes cartoon-flag-wave {
+  0%,
+  100% {
+    transform: skewY(-4deg) scaleX(1);
+  }
+  50% {
+    transform: skewY(6deg) scaleX(0.92);
+  }
+}
+
+@keyframes cartoon-tree-sway {
+  0%,
+  100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.8deg);
+  }
+}
+
+@keyframes cartoon-candle-flicker {
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: scaleY(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1.12);
+  }
+}
+
+/* Gentle aerodynamic lift synced with the 3 downstrokes (16%, 37%, 58%) + calm glide */
+@keyframes cartoon-bird-lift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  6% {
+    transform: translateY(1.1px);
+  }
+  16% {
+    transform: translateY(-2.8px);
+  }
+  27% {
+    transform: translateY(1px);
+  }
+  37% {
+    transform: translateY(-2.6px);
+  }
+  48% {
+    transform: translateY(0.9px);
+  }
+  58% {
+    transform: translateY(-2.3px);
+  }
+  78% {
+    transform: translateY(-0.5px);
+  }
+}
+
+@keyframes cartoon-envelope-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(3deg);
+  }
+}
+
+@keyframes cartoon-wing-left {
+  0%,
+  100% {
+    transform: rotate(-14deg);
+  }
+  50% {
+    transform: rotate(18deg);
+  }
+}
+
+@keyframes cartoon-wing-right {
+  0%,
+  100% {
+    transform: rotate(14deg);
+  }
+  50% {
+    transform: rotate(-18deg);
+  }
+}
+
+@keyframes cartoon-lantern-swing {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes cartoon-steam-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.8);
+  }
+  35% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-18px) scale(1.15);
+  }
+}

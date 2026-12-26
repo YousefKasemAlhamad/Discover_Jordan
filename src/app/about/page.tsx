@@ -8,6 +8,7 @@ import {
   Sparkles,
   User,
 } from "lucide-react";
+import { AboutHeroArt } from "@/components/about/AboutHeroArt";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { teamMembers } from "@/data/team";
 
@@ -17,15 +18,12 @@ export const metadata: Metadata = {
     "Learn about Discover Jordan — a university Multimedia project created by a team of four students to showcase Jordan's iconic heritage and landscapes.",
 };
 
-const HERO_IMAGE =
-  "https://pub-c9783e5602224308ad693dd86c0c0ed0.r2.dev/wadiRum.webp";
-
 const PROJECT_PILLARS = [
   {
     icon: Layers,
     title: "Rich Multimedia",
     description:
-      "Combines curated photography, custom SVG scenery, and interactive visuals for an engaging digital journey.",
+      "Combines curated photography, 360° panoramas, custom SVG scenery, and interactive visuals for an engaging digital journey.",
   },
   {
     icon: Compass,
@@ -44,35 +42,26 @@ const PROJECT_PILLARS = [
 export default function AboutPage() {
   return (
     <>
-      {/* ---- 1. Hero Section -------------------------------------------- */}
+      {/* ---- 1. Cartoon Jordan Panorama Hero Section (Pure SVG + CSS) --- */}
       <section
         aria-labelledby="about-hero-title"
-        className="relative isolate overflow-hidden border-b border-border"
+        className="relative isolate flex min-h-[380px] items-center overflow-hidden border-b border-border sm:min-h-[430px] lg:min-h-[460px]"
       >
-        <div className="absolute inset-0 -z-10">
-          <Image
-            src={HERO_IMAGE}
-            alt="Red sand dunes and sandstone mountains of Wadi Rum, Jordan"
-            fill
-            preload
-            sizes="100vw"
-            className="object-cover"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-b from-[#111622]/75 via-[#111622]/60 to-[#111622]/85"
-          />
-        </div>
+        <AboutHeroArt />
 
-        <div className="mx-auto flex max-w-4xl flex-col items-center px-4 py-24 text-center sm:px-6 sm:py-32 lg:px-8">
+        <div className="mx-auto flex max-w-4xl flex-col items-center px-4 py-20 text-center sm:px-6 lg:px-8">
           <h1
             id="about-hero-title"
-            className="font-display text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl"
+            className="page-hero-enter font-display text-4xl font-bold tracking-tight text-text sm:text-5xl lg:text-6xl"
+            style={{ "--enter-delay": "0ms" } as React.CSSProperties}
           >
             About Discover Jordan
           </h1>
 
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#F5F0E8]/90 sm:text-lg">
+          <p
+            className="page-hero-enter mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg"
+            style={{ "--enter-delay": "120ms" } as React.CSSProperties}
+          >
             An interactive digital showcase celebrating Jordan&apos;s timeless
             history, vibrant culture, and breathtaking natural landscapes.
           </p>
@@ -93,7 +82,7 @@ export default function AboutPage() {
 
         <div className="mx-auto mt-14 grid max-w-5xl grid-cols-1 gap-7 md:grid-cols-2 lg:gap-8">
           {/* About Our Project */}
-          <article className="flex flex-col rounded-2xl border border-border bg-surface p-7 shadow-soft transition-all duration-300 hover:border-primary/30 hover:shadow-lift sm:p-8">
+          <article className="flex flex-col rounded-2xl border border-border bg-surface p-7 shadow-soft transition-colors duration-200 hover:border-primary/30 sm:p-8">
             <span className="inline-flex w-fit items-center rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
               About Our Project
             </span>
@@ -117,7 +106,7 @@ export default function AboutPage() {
           </article>
 
           {/* Our Mission */}
-          <article className="flex flex-col rounded-2xl border border-border bg-surface p-7 shadow-soft transition-all duration-300 hover:border-primary/30 hover:shadow-lift sm:p-8">
+          <article className="flex flex-col rounded-2xl border border-border bg-surface p-7 shadow-soft transition-colors duration-200 hover:border-primary/30 sm:p-8">
             <span className="inline-flex w-fit items-center rounded-full bg-secondary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-secondary">
               Our Mission
             </span>
@@ -142,7 +131,7 @@ export default function AboutPage() {
           {PROJECT_PILLARS.map(({ icon: Icon, title, description }) => (
             <li
               key={title}
-              className="rounded-2xl border border-border bg-surface/60 p-6 transition-colors duration-300 hover:border-primary/30"
+              className="rounded-2xl border border-border bg-surface/60 p-6 transition-colors duration-200 hover:border-primary/30"
             >
               <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
                 <Icon className="h-5 w-5" aria-hidden="true" />
@@ -176,10 +165,10 @@ export default function AboutPage() {
             {teamMembers.map((member, index) => (
               <li
                 key={member.id}
-                className="group flex flex-col items-center rounded-2xl border border-border bg-surface p-7 text-center shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lift"
+                className="group flex flex-col items-center rounded-2xl border border-border bg-surface p-7 text-center shadow-soft transition-colors duration-200 hover:border-primary/35"
               >
                 {/* Profile Image Placeholder */}
-                <div className="relative flex h-20 w-20 items-center justify-center overflow-hidden rounded-full border-2 border-border bg-gradient-to-br from-primary/15 via-background to-secondary/15 transition-transform duration-300 group-hover:scale-105 group-hover:border-primary/40">
+                <div className="relative flex h-20 w-20 items-center justify-center overflow-hidden rounded-full border-2 border-border bg-gradient-to-br from-primary/15 via-background to-secondary/15 transition-colors duration-200 group-hover:border-primary/40">
                   {member.image ? (
                     <Image
                       src={member.image}
@@ -190,7 +179,7 @@ export default function AboutPage() {
                     />
                   ) : (
                     <User
-                      className="h-8 w-8 text-primary/75 transition-colors duration-300 group-hover:text-primary"
+                      className="h-8 w-8 text-primary/75 transition-colors duration-200 group-hover:text-primary"
                       aria-hidden="true"
                     />
                   )}
@@ -201,7 +190,7 @@ export default function AboutPage() {
                   {member.role}
                 </span>
 
-                {/* Name Placeholder */}
+                {/* Name */}
                 <h3 className="mt-3 font-display text-xl font-bold text-text transition-colors duration-200 group-hover:text-primary">
                   {member.name}
                 </h3>
@@ -211,7 +200,7 @@ export default function AboutPage() {
                   {member.contribution}
                 </p>
 
-                <span className="mt-4 text-xs font-medium uppercase tracking-widest text-muted/70">
+                <span className="mt-auto pt-4 text-xs font-medium uppercase tracking-widest text-muted/70">
                   Member 0{index + 1}
                 </span>
               </li>
@@ -222,11 +211,11 @@ export default function AboutPage() {
           <div className="mt-14 flex justify-center">
             <Link
               href="/#destinations"
-              className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift"
+              className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-soft transition-colors duration-200 hover:bg-primary/90"
             >
               Explore Jordan&apos;s Destinations
               <ArrowRight
-                className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
                 aria-hidden="true"
               />
             </Link>
