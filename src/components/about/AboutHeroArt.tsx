@@ -8,9 +8,13 @@
 const FLOCK_BIRDS = [
   {
     id: "lead",
-    path: "M -60 122 C 260 98, 560 88, 860 96 C 1130 102, 1310 76, 1500 84",
+    y0: 122,
+    y1: 102,
+    y2: 96,
+    y3: 92,
+    y4: 84,
     dur: "28s",
-    begin: "-6.5s",
+    delay: "-6.5s",
     scale: 1.05,
     opacity: 0.72,
     flapDur: "3.6s",
@@ -18,9 +22,13 @@ const FLOCK_BIRDS = [
   },
   {
     id: "wing-a",
-    path: "M -80 144 C 240 124, 530 112, 830 120 C 1100 126, 1290 100, 1500 108",
+    y0: 144,
+    y1: 126,
+    y2: 118,
+    y3: 114,
+    y4: 108,
     dur: "30.5s",
-    begin: "-9.4s",
+    delay: "-9.4s",
     scale: 0.86,
     opacity: 0.58,
     flapDur: "3.3s",
@@ -28,9 +36,13 @@ const FLOCK_BIRDS = [
   },
   {
     id: "wing-b",
-    path: "M -70 96 C 270 78, 570 68, 880 76 C 1140 82, 1315 58, 1500 66",
+    y0: 96,
+    y1: 80,
+    y2: 74,
+    y3: 70,
+    y4: 66,
     dur: "32.5s",
-    begin: "-12.6s",
+    delay: "-12.6s",
     scale: 0.74,
     opacity: 0.48,
     flapDur: "3.9s",
@@ -38,9 +50,13 @@ const FLOCK_BIRDS = [
   },
   {
     id: "distant",
-    path: "M -50 76 C 280 62, 590 54, 900 62 C 1160 66, 1330 48, 1500 54",
+    y0: 76,
+    y1: 64,
+    y2: 60,
+    y3: 56,
+    y4: 54,
     dur: "37s",
-    begin: "-22s",
+    delay: "-22s",
     scale: 0.58,
     opacity: 0.36,
     flapDur: "3.1s",
@@ -206,21 +222,30 @@ export function AboutHeroArt() {
             />
           </g>
 
-          {/* Realistic soaring & flapping flock on independent undulating air currents */}
+          {/* Realistic soaring & flapping flock on independent undulating air currents (pure CSS motion) */}
           <g className="cartoon-bird-motion">
             {FLOCK_BIRDS.map((bird) => (
               <g key={bird.id} opacity={bird.opacity}>
-                <animateMotion
-                  dur={bird.dur}
-                  begin={bird.begin}
-                  repeatCount="indefinite"
-                  path={bird.path}
-                />
-                <g transform={`scale(${bird.scale})`}>
-                  <FlappingBird
-                    flapDur={bird.flapDur}
-                    flapDelay={bird.flapDelay}
-                  />
+                <g
+                  className="cartoon-bird-flight"
+                  style={
+                    {
+                      "--bf-dur": bird.dur,
+                      "--bf-delay": bird.delay,
+                      "--by0": `${bird.y0}px`,
+                      "--by1": `${bird.y1}px`,
+                      "--by2": `${bird.y2}px`,
+                      "--by3": `${bird.y3}px`,
+                      "--by4": `${bird.y4}px`,
+                    } as React.CSSProperties
+                  }
+                >
+                  <g transform={`scale(${bird.scale})`}>
+                    <FlappingBird
+                      flapDur={bird.flapDur}
+                      flapDelay={bird.flapDelay}
+                    />
+                  </g>
                 </g>
               </g>
             ))}

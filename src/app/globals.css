@@ -568,7 +568,13 @@
     opacity: var(--desert-rim-opacity);
   }
 
-  /* Desert camel animations (daytime slow walk & nighttime sleep + zzz) */
+  /* Desert camel animations (daytime pure-CSS slow walk & nighttime sleep + zzz) */
+  .camel-motion {
+    transform-box: view-box;
+    transform-origin: 0 0;
+    animation: camel-dune-walk 115s linear -45s infinite;
+  }
+
   .camel-static {
     display: none;
   }
@@ -649,6 +655,7 @@
     }
     .camel-motion {
       display: none;
+      animation: none;
     }
     .camel-static {
       display: inline;
@@ -727,6 +734,51 @@
   50% {
     transform: rotate(17deg);
   }
+}
+
+/* Exact arc-length-sampled dune path for the walking camel (immune to SPA SMIL pauses) */
+@keyframes camel-dune-walk {
+  0% { transform: translate(-40.0px, 81.5px) rotate(-0.3deg); }
+  2.5% { transform: translate(24.4px, 80.4px) rotate(-3.0deg); }
+  5% { transform: translate(85.9px, 75.2px) rotate(-6.1deg); }
+  7.5% { transform: translate(147.1px, 68.2px) rotate(-6.4deg); }
+  10% { transform: translate(210.3px, 62.5px) rotate(-3.4deg); }
+  12.5% { transform: translate(272.9px, 61.7px) rotate(2.0deg); }
+  15% { transform: translate(334.8px, 66.3px) rotate(6.1deg); }
+  17.5% { transform: translate(395.9px, 74.1px) rotate(8.1deg); }
+  20% { transform: translate(457.2px, 82.8px) rotate(7.7deg); }
+  22.5% { transform: translate(519.6px, 90.0px) rotate(5.1deg); }
+  25% { transform: translate(581.0px, 93.2px) rotate(0.7deg); }
+  27.5% { transform: translate(645.3px, 91.6px) rotate(-3.4deg); }
+  30% { transform: translate(704.7px, 86.7px) rotate(-5.9deg); }
+  32.5% { transform: translate(768.1px, 79.3px) rotate(-7.0deg); }
+  35% { transform: translate(830.0px, 71.9px) rotate(-6.2deg); }
+  37.5% { transform: translate(891.0px, 66.7px) rotate(-3.4deg); }
+  40% { transform: translate(954.2px, 65.6px) rotate(1.7deg); }
+  42.5% { transform: translate(1016.8px, 70.0px) rotate(5.9deg); }
+  45% { transform: translate(1079.1px, 77.7px) rotate(7.8deg); }
+  47.5% { transform: translate(1139.1px, 85.8px) rotate(7.3deg); }
+  50% { transform: translate(1202.7px, 92.6px) rotate(4.6deg); }
+  52.5% { transform: translate(1265.0px, 95.3px) rotate(0.0deg); }
+  55% { transform: translate(1326.4px, 92.1px) rotate(-5.7deg); }
+  57.5% { transform: translate(1387.8px, 83.9px) rotate(-9.1deg); }
+  60% { transform: translate(1450.2px, 73.3px) rotate(-9.6deg); }
+  62.5% { transform: translate(1510.0px, 64.3px) rotate(-7.0deg); }
+  65% { transform: translate(1574.0px, 59.4px) rotate(-1.2deg); }
+  67.5% { transform: translate(1635.8px, 61.2px) rotate(4.2deg); }
+  70% { transform: translate(1696.1px, 67.6px) rotate(7.5deg); }
+  72.5% { transform: translate(1758.1px, 76.5px) rotate(8.4deg); }
+  75% { transform: translate(1820.2px, 85.0px) rotate(6.8deg); }
+  77.5% { transform: translate(1883.7px, 90.5px) rotate(2.7deg); }
+  80% { transform: translate(1946.3px, 90.6px) rotate(-2.4deg); }
+  82.5% { transform: translate(2006.8px, 86.1px) rotate(-5.9deg); }
+  85% { transform: translate(2070.3px, 78.3px) rotate(-7.6deg); }
+  87.5% { transform: translate(2132.0px, 70.3px) rotate(-6.9deg); }
+  90% { transform: translate(2192.5px, 64.5px) rotate(-3.5deg); }
+  92.5% { transform: translate(2253.9px, 63.7px) rotate(1.8deg); }
+  95% { transform: translate(2317.3px, 68.1px) rotate(5.8deg); }
+  97.5% { transform: translate(2379.1px, 75.1px) rotate(6.5deg); }
+  100% { transform: translate(2440.0px, 79.3px) rotate(2.9deg); }
 }
 
 @keyframes camel-bob {
@@ -1247,6 +1299,25 @@
       var(--flicker-delay, 0s) infinite;
   }
 
+  .cartoon-bird-flight {
+    transform-box: view-box;
+    transform-origin: 0 0;
+    animation: cartoon-bird-soar var(--bf-dur, 28s) linear var(--bf-delay, 0s)
+      infinite;
+  }
+
+  .cartoon-plane-left {
+    transform-box: view-box;
+    transform-origin: 0 0;
+    animation: plane-fly-left 13s linear infinite;
+  }
+
+  .cartoon-plane-right {
+    transform-box: view-box;
+    transform-origin: 0 0;
+    animation: plane-fly-right 15s linear -5s infinite;
+  }
+
   .cartoon-bird__body {
     animation: cartoon-bird-lift var(--flap-dur, 3.6s) ease-in-out
       var(--flap-delay, 0s) infinite;
@@ -1462,6 +1533,9 @@
     .cartoon-flag,
     .cartoon-tree,
     .cartoon-candle,
+    .cartoon-bird-flight,
+    .cartoon-plane-left,
+    .cartoon-plane-right,
     .cartoon-bird__body,
     .cartoon-star,
     .cartoon-envelope,
@@ -1552,6 +1626,70 @@
     opacity: 1;
     transform: scaleY(1.12);
   }
+}
+
+@keyframes cartoon-bird-soar {
+  0% { transform: translate(-60px, var(--by0, 122px)); }
+  25% { transform: translate(330px, var(--by1, 102px)); }
+  50% { transform: translate(720px, var(--by2, 96px)); }
+  75% { transform: translate(1110px, var(--by3, 92px)); }
+  100% { transform: translate(1500px, var(--by4, 84px)); }
+}
+
+@keyframes plane-fly-left {
+  0% { transform: translate(-40.0px, 165.0px) rotate(-25.1deg); opacity: 0; }
+  4.17% { transform: translate(-4.3px, 148.6px) rotate(-24.2deg); opacity: 1; }
+  8.33% { transform: translate(26.9px, 134.9px) rotate(-23.1deg); }
+  12.5% { transform: translate(61.5px, 120.8px) rotate(-21.3deg); }
+  16.67% { transform: translate(91.9px, 109.5px) rotate(-19.3deg); }
+  20.83% { transform: translate(125.7px, 98.5px) rotate(-16.6deg); }
+  25% { transform: translate(162.9px, 88.6px) rotate(-12.9deg); }
+  29.17% { transform: translate(196.1px, 82.1px) rotate(-9.0deg); }
+  33.33% { transform: translate(232.9px, 78.0px) rotate(-3.9deg); }
+  37.5% { transform: translate(265.9px, 77.1px) rotate(1.2deg); }
+  41.67% { transform: translate(302.6px, 79.8px) rotate(7.3deg); }
+  45.83% { transform: translate(335.7px, 85.7px) rotate(13.0deg); }
+  50% { transform: translate(372.7px, 96.5px) rotate(19.4deg); }
+  54.17% { transform: translate(406.3px, 110.2px) rotate(25.0deg); }
+  58.33% { transform: translate(433.6px, 126.9px) rotate(41.0deg); }
+  62.5% { transform: translate(447.2px, 157.2px) rotate(105.8deg); }
+  66.67% { transform: translate(418.7px, 175.2px) rotate(176.4deg); }
+  70.83% { transform: translate(383.7px, 167.1px) rotate(206.8deg); }
+  75% { transform: translate(361.5px, 142.4px) rotate(260.5deg); }
+  79.17% { transform: translate(374.4px, 110.2px) rotate(313.2deg); }
+  83.33% { transform: translate(404.1px, 88.5px) rotate(332.0deg); }
+  87.5% { transform: translate(437.4px, 74.6px) rotate(342.0deg); }
+  91.67% { transform: translate(470.8px, 65.9px) rotate(348.5deg); opacity: 1; }
+  95.83% { transform: translate(506.8px, 60.4px) rotate(353.8deg); opacity: 0.7; }
+  100% { transform: translate(540.0px, 58.0px) rotate(357.8deg); opacity: 0; }
+}
+
+@keyframes plane-fly-right {
+  0% { transform: translate(1480.0px, 148.0px) rotate(-155.5deg); opacity: 0; }
+  4.17% { transform: translate(1448.3px, 134.0px) rotate(-156.8deg); opacity: 1; }
+  8.33% { transform: translate(1417.3px, 121.2px) rotate(-158.5deg); }
+  12.5% { transform: translate(1383.0px, 108.4px) rotate(-160.6deg); }
+  16.67% { transform: translate(1353.0px, 98.5px) rotate(-162.8deg); }
+  20.83% { transform: translate(1319.9px, 89.1px) rotate(-165.7deg); }
+  25% { transform: translate(1287.2px, 81.8px) rotate(-169.0deg); }
+  29.17% { transform: translate(1251.4px, 76.1px) rotate(-173.0deg); }
+  33.33% { transform: translate(1219.6px, 73.3px) rotate(-177.1deg); }
+  37.5% { transform: translate(1184.4px, 73.0px) rotate(-182.0deg); }
+  41.67% { transform: translate(1149.5px, 75.7px) rotate(-187.1deg); }
+  45.83% { transform: translate(1118.2px, 81.0px) rotate(-191.9deg); }
+  50% { transform: translate(1083.4px, 90.0px) rotate(-197.2deg); }
+  54.17% { transform: translate(1052.0px, 101.1px) rotate(-201.8deg); }
+  58.33% { transform: translate(1022.9px, 116.9px) rotate(-219.5deg); }
+  62.5% { transform: translate(1009.8px, 146.2px) rotate(-285.4deg); }
+  66.67% { transform: translate(1036.0px, 164.8px) rotate(-353.8deg); }
+  70.83% { transform: translate(1069.4px, 157.4px) rotate(-387.8deg); }
+  75% { transform: translate(1088.4px, 132.4px) rotate(-449.2deg); }
+  79.17% { transform: translate(1072.5px, 103.7px) rotate(-498.9deg); }
+  83.33% { transform: translate(1042.8px, 85.9px) rotate(-516.7deg); }
+  87.5% { transform: translate(1011.0px, 75.3px) rotate(-526.0deg); }
+  91.67% { transform: translate(977.0px, 69.1px) rotate(-532.7deg); opacity: 1; }
+  95.83% { transform: translate(943.7px, 66.3px) rotate(-537.5deg); opacity: 0.7; }
+  100% { transform: translate(910.0px, 66.0px) rotate(-541.5deg); opacity: 0; }
 }
 
 /* Gentle aerodynamic lift synced with the 3 downstrokes (16%, 37%, 58%) + calm glide */

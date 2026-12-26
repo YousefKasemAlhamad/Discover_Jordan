@@ -1,12 +1,9 @@
 /**
  * Desert camel illustrations living inside `DesertHorizon`'s `2400 × 135` SVG:
- * - Light mode: an Arabian dromedary camel strolling slowly across the dunes.
+ * - Light mode: an Arabian dromedary camel strolling slowly across the dunes
+ *   via pure CSS `@keyframes camel-dune-walk` (immune to Next.js SPA SMIL freezes).
  * - Dark mode: the same camel curled up fast asleep on the sand with floating "z z z".
  */
-
-/** Smooth foreground dune path (`#near-dune-shape` offset +1.3 into the sand). */
-const CAMEL_WALK_PATH =
-  "M -40 81.5 L 0 81.3 C 90 79.3, 165 61.3, 250 61.3 C 365 61.3, 470 93.3, 590 93.3 C 715 93.3, 825 65.3, 935 65.3 C 1045 65.3, 1150 95.3, 1265 95.3 C 1380 95.3, 1475 59.3, 1585 59.3 C 1700 59.3, 1800 91.3, 1915 91.3 C 2030 91.3, 2130 63.3, 2230 63.3 C 2300 63.3, 2355 73.3, 2400 77.3 L 2440 79.3";
 
 const ZZZ_LETTERS = [
   { delay: "0s", size: 7.5 },
@@ -28,16 +25,9 @@ export function DesertCamels() {
         </linearGradient>
       </defs>
 
-      {/* Light mode — slowly walking across the desert ridges */}
+      {/* Light mode — slowly walking across the desert ridges (pure CSS motion) */}
       <g className="dark:hidden">
         <g className="camel-motion">
-          <animateMotion
-            dur="115s"
-            begin="-45s"
-            repeatCount="indefinite"
-            rotate="auto"
-            path={CAMEL_WALK_PATH}
-          />
           <WalkingCamel />
         </g>
 

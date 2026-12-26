@@ -131,15 +131,11 @@ export function ContactHeroArt() {
           />
         </g>
 
-        {/* Left cartoon paper airplane gliding along loop */}
+        {/* Left cartoon paper airplane gliding along loop (pure CSS motion) */}
         <g className="cartoon-plane-motion">
-          <animateMotion
-            dur="13s"
-            repeatCount="indefinite"
-            rotate="auto"
-            path={PLANE_PATH_LEFT}
-          />
-          <PaperAirplane accent="var(--primary)" />
+          <g className="cartoon-plane-left">
+            <PaperAirplane accent="var(--primary)" />
+          </g>
         </g>
         <g
           className="cartoon-plane-static"
@@ -148,16 +144,11 @@ export function ContactHeroArt() {
           <PaperAirplane accent="var(--primary)" />
         </g>
 
-        {/* Right cartoon paper airplane gliding along opposite loop */}
+        {/* Right cartoon paper airplane gliding along opposite loop (pure CSS motion) */}
         <g className="cartoon-plane-motion">
-          <animateMotion
-            dur="15s"
-            begin="-5s"
-            repeatCount="indefinite"
-            rotate="auto"
-            path={PLANE_PATH_RIGHT}
-          />
-          <PaperAirplane accent="var(--secondary)" />
+          <g className="cartoon-plane-right">
+            <PaperAirplane accent="var(--secondary)" />
+          </g>
         </g>
         <g
           className="cartoon-plane-static"
@@ -517,7 +508,7 @@ export function ContactHeroArt() {
   );
 }
 
-/** Crisp illustrated origami paper airplane pointing along +x for native SVG animateMotion. */
+/** Crisp illustrated origami paper airplane pointing along +x for pure-CSS flight keyframes. */
 function PaperAirplane({ accent }: { accent: string }) {
   return (
     <g>
