@@ -162,49 +162,221 @@ export default function AboutPage() {
           />
 
           <ul className="mx-auto mt-14 grid max-w-4xl grid-cols-1 gap-7 sm:grid-cols-2 lg:gap-8">
-            {teamMembers.map((member, index) => (
-              <li
-                key={member.id}
-                className="group flex flex-col items-center rounded-2xl border border-border bg-surface p-7 text-center shadow-soft transition-colors duration-200 hover:border-primary/35"
-              >
-                {/* Profile Image Placeholder */}
-                <div className="relative flex h-20 w-20 items-center justify-center overflow-hidden rounded-full border-2 border-border bg-gradient-to-br from-primary/15 via-background to-secondary/15 transition-colors duration-200 group-hover:border-primary/40">
-                  {member.image ? (
-                    <Image
-                      src={member.image}
-                      alt={member.name}
-                      fill
-                      sizes="80px"
-                      className="object-cover"
-                    />
-                  ) : (
-                    <User
-                      className="h-8 w-8 text-primary/75 transition-colors duration-200 group-hover:text-primary"
-                      aria-hidden="true"
-                    />
+            {teamMembers.map((member, index) => {
+              const isHighlightedMember = member.id === "member-1";
+              return (
+                <li
+                  key={member.id}
+                  className={`group relative flex flex-col items-center overflow-hidden rounded-2xl p-7 text-center transition-colors duration-200 ${
+                    isHighlightedMember
+                      ? "royal-gold-card"
+                      : "border border-border bg-surface shadow-soft hover:border-primary/35"
+                  }`}
+                >
+                  {/* Realistic subtle golden gloss sweep & micro lens-flare glints (Yousef Al Hammad only) */}
+                  {isHighlightedMember && (
+                    <>
+                      <span
+                        aria-hidden="true"
+                        className="royal-card-sheen pointer-events-none absolute inset-y-0 -left-1/3 w-1/2"
+                      />
+                      <svg
+                        viewBox="0 0 360 360"
+                        preserveAspectRatio="xMidYMid slice"
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 h-full w-full"
+                      >
+                        <defs>
+                          <radialGradient
+                            id="gold-glint-halo"
+                            cx="50%"
+                            cy="50%"
+                            r="50%"
+                          >
+                            <stop
+                              offset="0%"
+                              stopColor="#fffdf0"
+                              stopOpacity="0.9"
+                            />
+                            <stop
+                              offset="40%"
+                              stopColor="#ffd966"
+                              stopOpacity="0.4"
+                            />
+                            <stop
+                              offset="100%"
+                              stopColor="#f5b92a"
+                              stopOpacity="0"
+                            />
+                          </radialGradient>
+                        </defs>
+                        {[
+                          { x: 32, y: 30, s: 0.82, dur: "4.6s", d: "0.2s" },
+                          { x: 326, y: 38, s: 0.9, dur: "5.2s", d: "1.6s" },
+                          { x: 222, y: 58, s: 0.65, dur: "4.2s", d: "2.9s" },
+                          { x: 138, y: 108, s: 0.58, dur: "4.8s", d: "0.9s" },
+                          { x: 332, y: 322, s: 0.78, dur: "5.0s", d: "2.3s" },
+                          { x: 30, y: 318, s: 0.68, dur: "4.4s", d: "3.5s" },
+                        ].map((sp, i) => (
+                          <g
+                            key={i}
+                            transform={`translate(${sp.x}, ${sp.y}) scale(${sp.s})`}
+                          >
+                            <g
+                              className="royal-card-sparkle"
+                              style={
+                                {
+                                  "--sp-dur": sp.dur,
+                                  "--sp-delay": sp.d,
+                                } as React.CSSProperties
+                              }
+                            >
+                              {/* Soft warm pinpoint glow */}
+                              <circle
+                                cx="0"
+                                cy="0"
+                                r="5.5"
+                                fill="url(#gold-glint-halo)"
+                              />
+                              {/* Fine secondary diagonal flare */}
+                              <path
+                                d="M0 -4 Q0.28 -0.28 4 0 Q0.28 0.28 0 4 Q-0.28 0.28 -4 0 Q-0.28 -0.28 0 -4 Z"
+                                transform="rotate(45)"
+                                fill="#ffe580"
+                                opacity="0.55"
+                              />
+                              {/* Razor-fine primary 4-point light glint */}
+                              <path
+                                d="M0 -8.5 Q0.38 -0.38 8.5 0 Q0.38 0.38 0 8.5 Q-0.38 0.38 -8.5 0 Q-0.38 -0.38 0 -8.5 Z"
+                                fill="#fffbe6"
+                              />
+                              {/* Crisp white-hot pinpoint center */}
+                              <circle cx="0" cy="0" r="1.15" fill="#ffffff" />
+                            </g>
+                          </g>
+                        ))}
+                      </svg>
+                    </>
                   )}
-                </div>
+                  {/* Profile Image Placeholder */}
+                  <div
+                    className={`relative flex h-20 w-20 items-center justify-center overflow-hidden rounded-full transition-colors duration-200 ${
+                      isHighlightedMember
+                        ? "royal-gold-ring"
+                        : "border-2 border-border bg-gradient-to-br from-primary/15 via-background to-secondary/15 group-hover:border-primary/40"
+                    }`}
+                  >
+                    {member.image ? (
+                      <Image
+                        src={member.image}
+                        alt={member.name}
+                        fill
+                        sizes="80px"
+                        className="object-cover"
+                      />
+                    ) : isHighlightedMember ? (
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        strokeWidth="2.1"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                        className="h-8 w-8 drop-shadow-[0_1px_6px_rgba(245,184,40,0.55)]"
+                      >
+                        <defs>
+                          <linearGradient
+                            id="royal-user-gold"
+                            gradientUnits="userSpaceOnUse"
+                            spreadMethod="repeat"
+                            x1="0"
+                            y1="0"
+                            x2="48"
+                            y2="0"
+                          >
+                            <stop offset="0%" stopColor="#9b5d09" />
+                            <stop offset="25%" stopColor="#e8a822" />
+                            <stop offset="50%" stopColor="#fff7cc" />
+                            <stop offset="75%" stopColor="#e8a822" />
+                            <stop offset="100%" stopColor="#9b5d09" />
+                            <animateTransform
+                              attributeName="gradientTransform"
+                              type="translate"
+                              from="0 0"
+                              to="48 0"
+                              dur="4s"
+                              repeatCount="indefinite"
+                            />
+                          </linearGradient>
+                        </defs>
+                        <path
+                          d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"
+                          stroke="url(#royal-user-gold)"
+                        />
+                        <circle
+                          cx="12"
+                          cy="7"
+                          r="4"
+                          stroke="url(#royal-user-gold)"
+                        />
+                      </svg>
+                    ) : (
+                      <User
+                        className="h-8 w-8 text-primary/75 transition-colors duration-200 group-hover:text-primary"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </div>
 
-                {/* Role Badge */}
-                <span className="mt-4 inline-flex items-center rounded-full bg-secondary/10 px-3 py-1 text-xs font-semibold text-secondary">
-                  {member.role}
-                </span>
+                  {/* Role Badge */}
+                  <span
+                    className={`mt-4 inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ${
+                      isHighlightedMember
+                        ? "border border-[#e5ad2d]/45 bg-[#f5be2c]/15"
+                        : "bg-secondary/10 text-secondary"
+                    }`}
+                  >
+                    {isHighlightedMember ? (
+                      <span className="royal-gold-text">{member.role}</span>
+                    ) : (
+                      member.role
+                    )}
+                  </span>
 
-                {/* Name */}
-                <h3 className="mt-3 font-display text-xl font-bold text-text transition-colors duration-200 group-hover:text-primary">
-                  {member.name}
-                </h3>
+                  {/* Name */}
+                  <h3
+                    className={`mt-3 font-display text-xl font-bold transition-colors duration-200 ${
+                      isHighlightedMember
+                        ? "royal-gold-text"
+                        : "text-text group-hover:text-primary"
+                    }`}
+                  >
+                    {member.name}
+                  </h3>
 
-                {/* Contribution */}
-                <p className="mt-2 text-sm leading-relaxed text-muted">
-                  {member.contribution}
-                </p>
+                  {/* Contribution */}
+                  <p
+                    className={`mt-2 text-sm leading-relaxed ${
+                      isHighlightedMember
+                        ? "royal-gold-text font-medium"
+                        : "text-muted"
+                    }`}
+                  >
+                    {member.contribution}
+                  </p>
 
-                <span className="mt-auto pt-4 text-xs font-medium uppercase tracking-widest text-muted/70">
-                  Member 0{index + 1}
-                </span>
-              </li>
-            ))}
+                  <span
+                    className={`mt-auto pt-4 text-xs uppercase tracking-widest ${
+                      isHighlightedMember
+                        ? "royal-gold-text font-semibold"
+                        : "font-medium text-muted/70"
+                    }`}
+                  >
+                    Member 0{index + 1}
+                  </span>
+                </li>
+              );
+            })}
           </ul>
 
           {/* Subtle CTA back to Destinations */}

@@ -18,7 +18,7 @@ export const teamMembers: TeamMember[] = [
     name: "Yousef Al Hammad",
     role: "Frontend & Architecture",
     contribution:
-      "Built the application structure, routing, theme system, and automated quality checks.",
+      "Built the application structure, routing, theme system, Animations, and automated quality checks.",
   },
   {
     id: "member-2",
