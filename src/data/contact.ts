@@ -1,11 +1,18 @@
+export interface ContactLink {
+  label: string;
+  href: string;
+  external?: boolean;
+}
+
 export interface ContactChannel {
   id: "email" | "github" | "discord" | "location";
   badge: string;
   title: string;
   description: string;
-  value: string;
-  href: string;
+  value?: string;
+  href?: string;
   external?: boolean;
+  links?: ContactLink[];
 }
 
 /**
@@ -28,9 +35,18 @@ export const contactChannels: ContactChannel[] = [
     title: "GitHub",
     description:
       "Explore our project repository, follow development updates, and connect on GitHub.",
-    value: "github.com/YousefKasemAlhamad",
-    href: "https://github.com/YousefKasemAlhamad",
-    external: true,
+    links: [
+      {
+        label: "github.com/YousefKasemAlhamad",
+        href: "https://github.com/YousefKasemAlhamad",
+        external: true,
+      },
+      {
+        label: "github.com/Aibek-IV",
+        href: "https://github.com/Aibek-IV",
+        external: true,
+      },
+    ],
   },
   {
     id: "discord",

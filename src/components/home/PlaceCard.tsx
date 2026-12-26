@@ -26,7 +26,7 @@ export function PlaceCard({ place, priority = false }: PlaceCardProps) {
             src={imageUrl}
             alt={place.coverImageAlt ?? place.name}
             fill
-            priority={priority}
+            preload={priority}
             sizes="(min-width: 768px) 50vw, 100vw"
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />

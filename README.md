@@ -50,11 +50,11 @@
 ## ما تم إنجازه حتى الآن
 
 1. **تأسيس البنية التحتية للمشروع:**
-   - إعداد `Next.js App Router` مع `TypeScript` و `Tailwind CSS v4`، وتجهيز `next.config.ts` لدعم صور `Cloudflare R2`.
-   - بناء نظام الأنواع (`Place`) ودالة معالجة روابط الوسائط (`getMediaUrl`) وبيانات الوجهات الثمانية مع صورها الحقيقية على `Cloudflare R2`.
+   - إعداد `Next.js App Router` مع `TypeScript` و `Tailwind CSS v4`، وتجهيز `next.config.ts` لدعم صور `Cloudflare R2` وتحسينها بصيغة `WebP`.
+   - بناء نظام الأنواع (`Place`) ودالة معالجة روابط الوسائط (`getMediaUrl`) وبيانات الوجهات الثمانية مع صور الغلاف على `Cloudflare R2`.
 2. **التخطيط الثابت والوضع الليلي/النهاري (`Persistent Layout`):**
-   - **الهيدر (`Navbar`):** شريط علوي ثابت بخلفية ضبابية شفافة، يحتوي شعار **Discover Jordan**، روابط التنقل السلسة، قائمة متجاوبة للموبايل (`MobileMenu`)، وزر التبديل الذهبي بين الليل والنهار (`ThemeToggle`).
-   - **الفوتر (`Footer`):** تذييل ثابت يضم نبذة عن المشروع وروابط سريعة لجميع الوجهات الثمانية.
+   - **الهيدر (`Navbar`):** شريط علوي ثابت بخلفية ضبابية شفافة، يحتوي شعار **Discover Jordan** (باستيراد ستاتيكي محسّن)، روابط التنقل السلسة، قائمة متجاوبة للموبايل (`MobileMenu`)، وزر التبديل الذهبي بين الليل والنهار (`ThemeToggle`).
+   - **الفوتر (`Footer`):** تذييل ثابت يضم نبذة عن المشروع، روابط صفحات التعريف والفريق والتواصل، وروابط سريعة لجميع الوجهات الثمانية.
 3. **المشهد البانورامي المتحرك في الواجهة الرئيسية (`Animated Day/Night Hero`):**
    - مبني بالكامل بـ **CSS و SVG نقي** كـ `Server Component` بدون أي عبء JavaScript على المتصفح:
    - **في الوضع النهاري (`Light Mode`):** شمس مشرقة بأشعة ناعمة متدرجة بدون حواف حادة، غيوم متحركة بهدوء، ذرات رمل ذهبية، وصحراء وادي رم ثلاثية الأبعاد يمشي فوق كثبانها **جمل عربي ببطء**.
@@ -62,6 +62,16 @@
 4. **شبكة الوجهات السياحية وقسم الخريطة:**
    - **شبكة البطاقات (`PlacesGrid`):** عرض متوازن من **بطاقتين في كل صف (`2 × 4`)** على التابلت والديسكتوب وعمود واحد على الموبايل، مع صور الوجهات الثمانية، شارة المحافظة باللون الزيتي، ووصف مختصر ورابط لصفحة الوجهة (`/places/[slug]`).
    - **مساحة الخريطة التفاعلية (`MapSection`):** قسم مخصّص وجاهز لتركيب خريطة الأردن الكرتونية التفاعلية (`Animated SVG Map`) في المرحلة القادمة.
+5. **صفحات تفاصيل الوجهات السياحية (`/places/[slug]`):**
+   - بناء الصفحات الديناميكية للوجهات الثمانية بتوليد ستاتيك (`generateStaticParams`) مع شاشات تحميل مخصّصة (`loading.tsx` عام و `Skeleton` خاص لصفحة الوجهة).
+   - إضافة وصف تفصيلي كامل وصورة غلاف عالية الجودة لكل وجهة.
+   - **معرض الصور التفاعلي (`PlaceGallery`):** يضم **48 صورة محلية بصيغة `WebP`** (6 صور لكل وجهة داخل `public/images/`) مع عارض مكبّر (`Lightbox`) يدعم التنقل بالأسهم ولوحة المفاتيح (`Esc` / `ArrowLeft` / `ArrowRight`)، السحب بالإصبع على الموبايل، وشريط صور مصغّرة.
+   - **فيديوهات يوتيوب (`YouTubeEmbed`):** تضمين فيديو تعريفي لكل وجهة بتحميل كسول (`Lazy Loading` عبر `IntersectionObserver`) للحفاظ على سرعة التنقل بين الصفحات.
+6. **صفحات التعريف والفريق والتواصل (`/about` و `/contact`):**
+   - **صفحة About Us (`/about`):** نبذة عن المشروع ورسالته، وقسم **Our Team** (`/about#team`) لعرض أعضاء الفريق الأربعة وأدوارهم ومساهماتهم بشبكة `2 × 2`.
+   - **صفحة Contact Us (`/contact`):** شبكة بطاقات تواصل `2 × 2` تدعم تعدد الروابط داخل البطاقة الواحدة (البريد الإلكتروني، روابط حسابات `GitHub` للفريق، سيرفر `Discord`، وموقع المشروع الجامعي `Irbid, Jordan`).
+7. **الجودة والتحقق التلقائي (`CI`):**
+   - إعداد `GitHub Actions` (`.github/workflows/ci.yml`) لتثبيت الحزم، فحص أنواع `TypeScript`، وبناء نسخة الإنتاج تلقائياً مع كل `push` أو `pull request`.
 
 ---
 
@@ -73,7 +83,16 @@ Discover_Jordan/
 │   └── workflows/
 │       └── ci.yml
 ├── public/
-│   └── logo.png
+│   ├── logo.png
+│   └── images/
+│       ├── ajloun/          (6 WebP images)
+│       ├── amman/           (6 WebP images)
+│       ├── as-salt/         (6 WebP images)
+│       ├── dead-sea/        (6 WebP images)
+│       ├── jerash/          (6 WebP images)
+│       ├── petra/           (6 WebP images)
+│       ├── umm-qais/        (6 WebP images)
+│       └── wadi-rum/        (6 WebP images)
 ├── .env.example
 ├── .gitignore
 ├── AGENTS.md
@@ -89,8 +108,13 @@ Discover_Jordan/
     │   │   └── page.tsx
     │   ├── contact/
     │   │   └── page.tsx
+    │   ├── places/
+    │   │   └── [slug]/
+    │   │       ├── loading.tsx
+    │   │       └── page.tsx
     │   ├── globals.css
     │   ├── layout.tsx
+    │   ├── loading.tsx
     │   └── page.tsx
     ├── components/
     │   ├── home/
@@ -109,8 +133,10 @@ Discover_Jordan/
     │   │   └── Footer.tsx
     │   ├── providers/
     │   │   └── ThemeProvider.tsx
-    │   └── ui/
-    │       └── SectionHeading.tsx
+    │   ├── ui/
+    │   │   └── SectionHeading.tsx
+    │   ├── PlaceGallery.tsx
+    │   └── YouTubeEmbed.tsx
     ├── data/
     │   ├── contact.ts
     │   ├── navigation.ts
@@ -127,24 +153,29 @@ Discover_Jordan/
 | المسار | الوظيفة |
 | :--- | :--- |
 | `.github/workflows/ci.yml` | فحص تلقائي (`CI`) على GitHub Actions مع كل `push` أو `pull request`: يثبّت الحزم، يفحص أنواع `TypeScript`، ويبني نسخة الإنتاج للتأكد إنه المشروع سليم. |
-| `public/` | الملفات الثابتة اللي بتنعرض مباشرة، مثل شعار الموقع `logo.png` المستخدم في الهيدر والفوتر. |
+| `public/` | الملفات الثابتة المعروضة مباشرة: شعار الموقع `logo.png`، ومجلد `images/` الذي يحتوي **48 صورة `WebP`** لمعارض الوجهات الثمانية (6 صور لكل وجهة). |
 | `.env.example` | مثال لمتغيرات البيئة (`NEXT_PUBLIC_MEDIA_URL`)؛ يُنسخ إلى `.env.local` عند الحاجة. |
-| `.gitignore` | الملفات والمجلدات اللي ما بتنرفع على GitHub (مثل `node_modules` و `.next` و `.env.local`). |
+| `.gitignore` | الملفات والمجلدات المستبعدة من الرفع على GitHub (مثل `node_modules` و `.next` و `.env.local`). |
 | `AGENTS.md` | تعليمات لأدوات الذكاء الاصطناعي حول إصدار Next.js المستخدم بالمشروع. |
 | `package.json` / `package-lock.json` | قائمة الحزم وأوامر التشغيل (`dev`، `build`، `start`، `typecheck`) مع تثبيت إصداراتها بدقة. |
-| `next.config.ts` | إعدادات Next.js والسماح بتحميل وتحسين الصور الخارجية من `Cloudflare R2`. |
+| `next.config.ts` | إعدادات Next.js، تحويل الصور إلى `WebP`، والسماح بتحميل الصور الخارجية من `Cloudflare R2`. |
 | `src/app/globals.css` | تعريف متغيرات ألوان الوضعين الفاتح والداكن وحركات الـ CSS (النجوم، الشهب، الشمس، الغيوم، والجمل). |
 | `src/app/layout.tsx` | القالب العام للموقع؛ يربط الخطوط و `ThemeProvider` والهيدر والفوتر حول كل الصفحات. |
+| `src/app/loading.tsx` | شاشة التحميل العامة (`Spinner`) أثناء التنقل بين الصفحات. |
 | `src/app/page.tsx` | الصفحة الرئيسية وتجمع المشهد المتحرك العلوي، شبكة الوجهات، وقسم الخريطة. |
 | `src/app/about/page.tsx` | صفحة **About Us** (`/about`): نبذة عن المشروع ورسالته، وقسم **Our Team** (`/about#team`) لعرض أعضاء الفريق الأربعة بشبكة `2 × 2`. |
-| `src/app/contact/page.tsx` | صفحة **Contact Us** (`/contact`): بطاقات التواصل (البريد، GitHub، Discord، والموقع `Irbid, Jordan`) بشبكة `2 × 2`. |
+| `src/app/contact/page.tsx` | صفحة **Contact Us** (`/contact`): بطاقات التواصل (البريد، روابط GitHub المتعددة، Discord، والموقع `Irbid, Jordan`) بشبكة `2 × 2`. |
+| `src/app/places/[slug]/page.tsx` | صفحة تفاصيل كل وجهة (`/places/[slug]`): تعرض المحافظة، صورة الغلاف، الوصف الكامل، معرض الصور، وفيديو يوتيوب، وتُبنى بشكل ستاتيك عبر `generateStaticParams`. |
+| `src/app/places/[slug]/loading.tsx` | شاشة تحميل هيكلية (`Skeleton`) مخصّصة لصفحة تفاصيل الوجهة. |
 | `src/components/home/` | مكوّنات الصفحة الرئيسية: سماء النهار (`DaySky`)، سماء الليل والهلال (`StarField`)، صحراء وادي رم المشتركة (`DesertHorizon`)، الجمل المتحرك/النائم (`DesertCamels`)، شبكة البطاقات (`PlacesGrid` و `PlaceCard`)، وقسم الخريطة (`MapSection`). |
 | `src/components/layout/` | عناصر التخطيط الثابتة: `Navbar`، قائمة الموبايل `MobileMenu`، زر الوضع الليلي/النهاري `ThemeToggle`، و `Footer`. |
 | `src/components/providers/` | يحتوي `ThemeProvider.tsx` المسؤول عن تفعيل الوضع الفاتح والداكن عبر `next-themes`. |
 | `src/components/ui/` | مكوّنات واجهة قابلة لإعادة الاستخدام مثل عنوان الأقسام الموحّد `SectionHeading.tsx`. |
-| `src/data/` | بيانات الموقع: الوجهات الثمانية وصورها وإحداثياتها (`places.ts`)، روابط التنقل في الهيدر والفوتر (`navigation.ts`)، أعضاء الفريق وأدوارهم (`team.ts`)، وقنوات التواصل (`contact.ts`). |
-| `src/lib/media.ts` | دالة مساعدة لتجهيز روابط الصور من Cloudflare ودعم التحويلات. |
-| `src/types/place.ts` | تعريفات TypeScript لبيانات الوجهة السياحية والمحافظات (جاهزة للتوسّع لصفحات التفاصيل والصوت والمعرض والفيديو). |
+| `src/components/PlaceGallery.tsx` | معرض صور تفاعلي مع `Lightbox` يدعم الأسهم ولوحة المفاتيح والسحب بالإصبع وشريط الصور المصغّرة. |
+| `src/components/YouTubeEmbed.tsx` | مشغّل فيديو YouTube بتحميل كسول (`IntersectionObserver`) يُحمَّل فقط عند التمرير لقسم الفيديو. |
+| `src/data/` | بيانات الموقع: الوجهات الثمانية مع أوصافها وصورها ومعارضها وفيديوهاتها (`places.ts`)، روابط التنقل (`navigation.ts`)، أعضاء الفريق وأدوارهم (`team.ts`)، وقنوات التواصل (`contact.ts`). |
+| `src/lib/media.ts` | دالة مساعدة لتجهيز روابط الصور من `Cloudflare R2` أو المجلد المحلي ودعم التحويلات. |
+| `src/types/place.ts` | تعريفات TypeScript لبيانات الوجهة السياحية، المعرض، الفيديو، والمحافظات. |
 
 ---
 

@@ -15,17 +15,17 @@ export interface TeamMember {
 export const teamMembers: TeamMember[] = [
   {
     id: "member-1",
-    name: "Yousef Al Hamad",
+    name: "Yousef Al Hammad",
     role: "Frontend & Architecture",
     contribution:
       "Built the application structure, routing, theme system, and automated quality checks.",
   },
   {
     id: "member-2",
-    name: "Team Member 02",
-    role: "UI/UX & Visual Design",
+    name: "Aibek Al Ekash",
+    role: "Page Design & Content Integration",
     contribution:
-      "Designed the Jordan-inspired day and night palette, responsive layouts, and interactive scenes.",
+      "Built the destination detail pages and photo gallery, and added the descriptions, images and videos for each place.",
   },
   {
     id: "member-3",

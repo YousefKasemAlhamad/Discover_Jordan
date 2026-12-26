@@ -101,7 +101,10 @@ export default function ContactPage() {
 
         <ul className="mx-auto mt-14 grid max-w-4xl grid-cols-1 gap-7 sm:grid-cols-2 lg:gap-8">
           {contactChannels.map((channel) => {
-            const cardBody = (
+            const cardClassName =
+              "group flex h-full flex-col rounded-2xl border border-border bg-surface p-7 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lift";
+
+            const cardHeaderAndDescription = (
               <>
                 <div className="flex items-center justify-between gap-3">
                   <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
@@ -119,6 +122,48 @@ export default function ContactPage() {
                 <p className="mt-2 text-sm leading-relaxed text-muted">
                   {channel.description}
                 </p>
+              </>
+            );
+
+            if (channel.links && channel.links.length > 0) {
+              return (
+                <li key={channel.id}>
+                  <div className={cardClassName}>
+                    {cardHeaderAndDescription}
+                    <div className="mt-auto flex flex-col gap-2.5 pt-6">
+                      {channel.links.map((item) => (
+                        <a
+                          key={item.href}
+                          href={item.href}
+                          {...(item.external
+                            ? { target: "_blank", rel: "noopener noreferrer" }
+                            : {})}
+                          className="group/link inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+                        >
+                          {item.label}
+                          {item.external ? (
+                            <ArrowUpRight
+                              className="h-4 w-4 transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                              aria-hidden="true"
+                            />
+                          ) : (
+                            <ArrowRight
+                              className="h-4 w-4 transition-transform duration-300 group-hover/link:translate-x-1"
+                              aria-hidden="true"
+                            />
+                          )}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </li>
+              );
+            }
+
+            const href = channel.href ?? "#";
+            const cardBody = (
+              <>
+                {cardHeaderAndDescription}
 
                 <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-primary">
                   {channel.value}
@@ -137,14 +182,11 @@ export default function ContactPage() {
               </>
             );
 
-            const cardClassName =
-              "group flex h-full flex-col rounded-2xl border border-border bg-surface p-7 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lift";
-
             return (
               <li key={channel.id}>
-                {channel.external || channel.href.startsWith("mailto:") ? (
+                {channel.external || href.startsWith("mailto:") ? (
                   <a
-                    href={channel.href}
+                    href={href}
                     {...(channel.external
                       ? { target: "_blank", rel: "noopener noreferrer" }
                       : {})}
@@ -153,7 +195,7 @@ export default function ContactPage() {
                     {cardBody}
                   </a>
                 ) : (
-                  <Link href={channel.href} className={cardClassName}>
+                  <Link href={href} className={cardClassName}>
                     {cardBody}
                   </Link>
                 )}

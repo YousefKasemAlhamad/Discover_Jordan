@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { navLinks } from "@/data/navigation";
+import logoImg from "../../../public/logo.png";
 import { MobileMenu } from "./MobileMenu";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -22,10 +23,11 @@ export function Navbar() {
           aria-label="Discover Jordan — home"
         >
           <Image
-            src="/logo.png"
+            src={logoImg}
             alt=""
             width={40}
             height={40}
+            sizes="40px"
             preload
             aria-hidden="true"
             className="h-10 w-10 object-contain transition-transform duration-300 group-hover:scale-110"

@@ -31,7 +31,7 @@ function getMediaHostPattern(): RemotePattern[] {
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   images: {
-    formats: ["image/avif", "image/webp"],
+    formats: ["image/webp"],
     remotePatterns: [
       // Cloudflare Images delivery network
       { protocol: "https", hostname: "imagedelivery.net", pathname: "/**" },
