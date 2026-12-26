@@ -816,32 +816,158 @@
     );
   }
 
+  /* ---- Stage 1: National border pen-sketch ---- */
   .jordan-map__outline {
-    stroke-dasharray: 2150;
-    stroke-dashoffset: 2150;
+    stroke-dasharray: 2140;
+    stroke-dashoffset: 2140;
   }
 
   .jordan-map--revealed .jordan-map__outline {
-    animation: map-border-draw 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: map-stroke-draw 1.05s cubic-bezier(0.35, 0, 0.2, 1) forwards;
   }
 
-  .jordan-map__trail {
+  /* ---- Stage 2: Landmass fill & ground shadow bloom ---- */
+  .jordan-map__land {
     opacity: 0;
-    transition: opacity 0.65s ease 0.45s;
   }
 
-  .jordan-map--revealed .jordan-map__trail {
-    opacity: 0.72;
+  .jordan-map--revealed .jordan-map__land {
+    animation: map-fade-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.52s forwards;
   }
 
+  /* ---- Stage 3: Governorate lines draw North -> South, plus river & water ---- */
+  .jordan-map__regions {
+    opacity: 0;
+  }
+
+  .jordan-map--revealed .jordan-map__regions {
+    animation: map-fade-in 0.5s ease-out 0.58s forwards;
+  }
+
+  .jordan-map__gov {
+    stroke-dasharray: 102;
+    stroke-dashoffset: 102;
+  }
+
+  .jordan-map--revealed .jordan-map__gov {
+    animation: map-stroke-draw 0.58s cubic-bezier(0.3, 0, 0.25, 1)
+      var(--gov-delay, 0.65s) forwards;
+  }
+
+  .jordan-map__river {
+    stroke-dasharray: 145;
+    stroke-dashoffset: 145;
+  }
+
+  .jordan-map--revealed .jordan-map__river {
+    animation: map-stroke-draw 0.48s ease-out 0.84s forwards;
+  }
+
+  .jordan-map__water {
+    opacity: 0;
+  }
+
+  .jordan-map--revealed .jordan-map__water {
+    animation: map-fade-in 0.48s ease-out 0.94s forwards;
+  }
+
+  .jordan-map__carto {
+    opacity: 0;
+  }
+
+  .jordan-map--revealed .jordan-map__carto {
+    animation: map-fade-in 0.55s ease-out 0.98s forwards;
+  }
+
+  .jordan-map__compass {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: rotate(-40deg) scale(0.75);
+  }
+
+  .jordan-map--revealed .jordan-map__compass {
+    animation: map-compass-settle 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.98s
+      forwards;
+  }
+
+  /* ---- Stage 4: Dotted scenic trail traces North -> South via SVG mask ---- */
+  .jordan-map__trail-mask {
+    stroke-dasharray: 580;
+    stroke-dashoffset: 580;
+  }
+
+  .jordan-map--revealed .jordan-map__trail-mask {
+    animation: map-stroke-draw 0.92s cubic-bezier(0.3, 0, 0.25, 1) 1.05s
+      forwards;
+  }
+
+  .jordan-map__anchor {
+    opacity: 0;
+  }
+
+  .jordan-map--revealed .jordan-map__anchor {
+    animation: map-fade-in 0.28s ease-out var(--anchor-delay, 1.1s) forwards;
+  }
+
+  /* ---- Stage 5: Tactile map marker sky-drop, squash-bounce, ripple & float ---- */
   .jordan-map__pin {
-    opacity: 0;
-    transform: translate(-50%, -100%) translateY(-12px) scale(0.78);
+    transform: translate(-50%, -100%);
   }
 
-  .jordan-map--revealed .jordan-map__pin {
-    animation: map-pin-drop 0.52s cubic-bezier(0.34, 1.56, 0.64, 1)
-      var(--pin-delay, 0ms) forwards;
+  .jordan-map__pin-drop {
+    opacity: 0;
+    transform-origin: center bottom;
+    transform: translateY(-28px) scale(0.55, 0.72);
+  }
+
+  .jordan-map--revealed .jordan-map__pin-drop {
+    animation: map-pin-drop-bounce 0.68s cubic-bezier(0.22, 1, 0.36, 1)
+      var(--pin-delay, 1.1s) forwards;
+  }
+
+  .jordan-map__pin-body {
+    transform-origin: center bottom;
+  }
+
+  .jordan-map__pin-body--active {
+    animation:
+      map-pin-select 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) both,
+      map-pin-float 2.6s ease-in-out 0.42s infinite;
+  }
+
+  /* Persists at opacity 1 after each pin lands, hiding pre-landing shadows/pulses */
+  .jordan-map__pin-grounded {
+    opacity: 0;
+  }
+
+  .jordan-map--revealed .jordan-map__pin-grounded {
+    animation: map-fade-in 0.32s ease-out
+      calc(var(--pin-delay, 1.1s) + 230ms) forwards;
+  }
+
+  .jordan-map__pin-shadow-core--active {
+    animation: map-shadow-breathe 2.6s ease-in-out 0.42s infinite;
+  }
+
+  .jordan-map__pin-ripple {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+
+  .jordan-map--revealed .jordan-map__pin-ripple {
+    animation: map-pin-ripple 0.68s cubic-bezier(0.16, 1, 0.3, 1)
+      calc(var(--pin-delay, 1.1s) + 250ms) forwards;
+  }
+
+  .jordan-map__pin-label {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+
+  .jordan-map--revealed .jordan-map__pin-label {
+    animation: map-label-pop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1)
+      calc(var(--pin-delay, 1.1s) + 190ms) forwards;
   }
 
   .jordan-map__pulse {
@@ -849,7 +975,13 @@
     will-change: transform, opacity;
   }
 
-  .jordan-map--paused .jordan-map__pulse {
+  .jordan-map__pulse--delayed {
+    animation-delay: 1.2s;
+  }
+
+  .jordan-map--paused .jordan-map__pulse,
+  .jordan-map--paused .jordan-map__pin-body--active,
+  .jordan-map--paused .jordan-map__pin-shadow-core--active {
     animation-play-state: paused;
   }
 
@@ -858,23 +990,50 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .jordan-map__outline {
+    .jordan-map__outline,
+    .jordan-map__gov,
+    .jordan-map__river,
+    .jordan-map__trail-mask {
       stroke-dasharray: none;
       stroke-dashoffset: 0;
       animation: none !important;
     }
-    .jordan-map__trail {
-      opacity: 0.72;
-      transition: none;
-    }
-    .jordan-map__pin {
+    .jordan-map__land,
+    .jordan-map__regions,
+    .jordan-map__water,
+    .jordan-map__carto,
+    .jordan-map__anchor,
+    .jordan-map__pin-grounded {
       opacity: 1;
-      transform: translate(-50%, -100%);
       animation: none !important;
+    }
+    .jordan-map__compass {
+      opacity: 0.58;
+      transform: none;
+      animation: none !important;
+    }
+    .jordan-map__pin-drop,
+    .jordan-map__pin-label {
+      opacity: 1;
+      transform: none;
+      animation: none !important;
+    }
+    .jordan-map__pin-body--active {
+      transform: translateY(-2px) scale(1.22);
+      animation: none !important;
+    }
+    .jordan-map__pin-shadow-core--active {
+      animation: none !important;
+    }
+    .jordan-map__pin-ripple {
+      display: none;
     }
     .jordan-map__pulse {
       animation: none;
-      opacity: 0.3;
+      opacity: 0.25;
+    }
+    .jordan-map__pulse--delayed {
+      display: none;
     }
     .jordan-map__card-enter {
       animation: none;
@@ -882,30 +1041,112 @@
   }
 }
 
-@keyframes map-border-draw {
+@keyframes map-stroke-draw {
   to {
     stroke-dashoffset: 0;
   }
 }
 
-@keyframes map-pin-drop {
+@keyframes map-fade-in {
   to {
     opacity: 1;
-    transform: translate(-50%, -100%) translateY(0) scale(1);
+  }
+}
+
+@keyframes map-compass-settle {
+  to {
+    opacity: 0.58;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+/* Tactile pin sky-drop with subtle squash-and-stretch on impact */
+@keyframes map-pin-drop-bounce {
+  0% {
+    opacity: 0;
+    transform: translateY(-28px) scale(0.55, 0.72);
+  }
+  48% {
+    opacity: 1;
+    transform: translateY(1.5px) scale(1.13, 0.85);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-5px) scale(0.95, 1.07);
+  }
+  88% {
+    opacity: 1;
+    transform: translateY(0.5px) scale(1.03, 0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes map-pin-select {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  45% {
+    transform: translateY(-7px) scale(1.3);
+  }
+  100% {
+    transform: translateY(-2px) scale(1.22);
+  }
+}
+
+@keyframes map-pin-float {
+  0%,
+  100% {
+    transform: translateY(-2px) scale(1.22);
+  }
+  50% {
+    transform: translateY(-5.5px) scale(1.24);
+  }
+}
+
+@keyframes map-shadow-breathe {
+  0%,
+  100% {
+    opacity: 0.44;
+    transform: scale(1.05);
+  }
+  50% {
+    opacity: 0.24;
+    transform: scale(0.74);
+  }
+}
+
+@keyframes map-pin-ripple {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.35);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+@keyframes map-label-pop {
+  to {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 
 @keyframes map-pin-pulse {
   0% {
-    transform: scale(0.75);
-    opacity: 0.65;
+    transform: scale(0.65);
+    opacity: 0.6;
   }
-  70% {
-    transform: scale(2.35);
+  75% {
+    transform: scale(2.5);
     opacity: 0;
   }
   100% {
-    transform: scale(2.35);
+    transform: scale(2.5);
     opacity: 0;
   }
 }

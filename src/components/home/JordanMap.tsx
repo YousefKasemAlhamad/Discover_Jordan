@@ -12,6 +12,7 @@ import {
   Maximize2,
   Move3d,
   Navigation,
+  RotateCcw,
 } from "lucide-react";
 import {
   DEAD_SEA_PATH,
@@ -55,10 +56,33 @@ const LABEL_POSITION_CLASSES: Record<MarkerLabelSide, string> = {
   right: "left-full top-1/2 ml-1.5 -translate-y-1/2",
 };
 
+/** Exact drop-in delays (ms) synchronized with the North -> South trail mask. */
+const PIN_REVEAL_DELAYS_MS = [
+  1080, 1200, 1310, 1430, 1530, 1650, 1810, 1940,
+] as const;
+
+/** North -> South draw stagger (ms) for Jordan's 12 governorate borders. */
+const GOV_DRAW_DELAY_MS: Record<string, number> = {
+  Irbid: 620,
+  Mafraq: 660,
+  Ajloun: 700,
+  Jerash: 735,
+  Zarqa: 770,
+  Balqa: 805,
+  Amman: 840,
+  Madaba: 880,
+  Karak: 915,
+  Tafilah: 950,
+  "Ma'an": 985,
+  Aqaba: 1020,
+};
+
 export function JordanMap({ places }: JordanMapProps) {
-  const containerRef = useRef<HTMLDivElement | null>(null);
+  const mapStageRef = useRef<HTMLDivElement | null>(null);
   const [hasRevealed, setHasRevealed] = useState(false);
   const [isInView, setIsInView] = useState(false);
+  const [is360Ready, setIs360Ready] = useState(false);
+  const [replayKey, setReplayKey] = useState(0);
   const [isViewerOpen, setIsViewerOpen] = useState(false);
   const [loadedInlineUrl, setLoadedInlineUrl] = useState<string | null>(null);
 
@@ -96,14 +120,16 @@ export function JordanMap({ places }: JordanMapProps) {
     [markers],
   );
 
-  // Trigger entrance animation once on scroll & pause pulse animation off-screen.
+  // Trigger the drawing sequence when the map stage itself enters view,
+  // and pause the active marker pulse whenever scrolled off-screen.
   useEffect(() => {
-    const el = containerRef.current;
+    const el = mapStageRef.current;
     if (!el) return;
 
     if (typeof IntersectionObserver === "undefined") {
       setHasRevealed(true);
       setIsInView(true);
+      setIs360Ready(true);
       return;
     }
 
@@ -116,12 +142,33 @@ export function JordanMap({ places }: JordanMapProps) {
           setHasRevealed(true);
         }
       },
-      { threshold: 0.14, rootMargin: "0px 0px -40px 0px" },
+      { threshold: 0.28, rootMargin: "0px 0px -50px 0px" },
     );
 
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
+
+  // Defer mounting the heavy Google Street View iframe until the map drawing
+  // animation finishes so all 60fps frames go to the SVG construction first.
+  useEffect(() => {
+    if (!hasRevealed || is360Ready) return;
+
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReducedMotion) {
+      setIs360Ready(true);
+      return;
+    }
+
+    const timer = window.setTimeout(() => {
+      setIs360Ready(true);
+    }, 1750);
+
+    return () => window.clearTimeout(timer);
+  }, [hasRevealed, is360Ready]);
 
   const activeIndex = Math.max(
     0,
@@ -139,6 +186,7 @@ export function JordanMap({ places }: JordanMapProps) {
 
   const selectPrevious = () => {
     if (orderedPlaces.length === 0) return;
+    setIs360Ready(true);
     const prevIdx =
       (activeIndex - 1 + orderedPlaces.length) % orderedPlaces.length;
     setActiveSlug(orderedPlaces[prevIdx].slug);
@@ -146,11 +194,13 @@ export function JordanMap({ places }: JordanMapProps) {
 
   const selectNext = () => {
     if (orderedPlaces.length === 0) return;
+    setIs360Ready(true);
     const nextIdx = (activeIndex + 1) % orderedPlaces.length;
     setActiveSlug(orderedPlaces[nextIdx].slug);
   };
 
   const handleMarkerClick = (place: MapPlace) => {
+    setIs360Ready(true);
     if (place.slug === activePlace?.slug && place.streetViewUrl) {
       setIsViewerOpen(true);
       return;
@@ -174,14 +224,16 @@ export function JordanMap({ places }: JordanMapProps) {
   return (
     <>
       <div
-        ref={containerRef}
         className={`mt-12 overflow-hidden rounded-3xl border border-border bg-surface shadow-soft ${
           hasRevealed ? "jordan-map--revealed" : ""
         } ${!isInView || isViewerOpen ? "jordan-map--paused" : ""}`}
       >
         <div className="grid grid-cols-1 lg:grid-cols-12">
           {/* ---- Left / Main Stage: Authentic SVG Map of Jordan ------------ */}
-          <div className="jordan-map-stage relative flex flex-col justify-between overflow-hidden border-b border-border p-4 sm:p-6 lg:col-span-7 lg:border-b-0 lg:border-r lg:p-8">
+          <div
+            ref={mapStageRef}
+            className="jordan-map-stage relative flex flex-col justify-between overflow-hidden border-b border-border p-4 sm:p-6 lg:col-span-7 lg:border-b-0 lg:border-r lg:p-8"
+          >
             {/* Top bar legend */}
             <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-muted">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-surface/85 px-3 py-1 backdrop-blur-xs">
@@ -191,17 +243,33 @@ export function JordanMap({ places }: JordanMapProps) {
                 />
                 Hashemite Kingdom of Jordan
               </span>
-              <span className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-surface/85 px-3 py-1 backdrop-blur-xs">
-                <span
-                  className="inline-block h-0.5 w-4 border-t-2 border-dotted border-primary"
-                  aria-hidden="true"
-                />
-                North → South Trail
-              </span>
+              <div className="flex items-center gap-2">
+                <span className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-surface/85 px-3 py-1 backdrop-blur-xs">
+                  <span
+                    className="inline-block h-0.5 w-4 border-t-2 border-dotted border-primary"
+                    aria-hidden="true"
+                  />
+                  North → South Trail
+                </span>
+                {hasRevealed && (
+                  <button
+                    type="button"
+                    onClick={() => setReplayKey((k) => k + 1)}
+                    title="Replay map drawing animation"
+                    aria-label="Replay map drawing animation"
+                    className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-border/80 bg-surface/85 text-muted backdrop-blur-xs transition-colors hover:border-primary/60 hover:text-primary"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                )}
+              </div>
             </div>
 
             {/* Aspect-locked wrapper so SVG and HTML markers align 1:1 */}
-            <div className="relative mx-auto my-2 w-full max-w-[540px] aspect-[640/680]">
+            <div
+              key={replayKey}
+              className="relative mx-auto my-2 w-full max-w-[540px] aspect-[640/680]"
+            >
               <svg
                 viewBox={`0 0 ${JORDAN_MAP_VIEWBOX.width} ${JORDAN_MAP_VIEWBOX.height}`}
                 role="img"
@@ -265,20 +333,42 @@ export function JordanMap({ places }: JordanMapProps) {
                   <clipPath id="jordan-land-clip">
                     <path d={JORDAN_BORDER_PATH} />
                   </clipPath>
+
+                  {/* Progressive North -> South reveal mask for the dotted scenic trail */}
+                  <mask
+                    id="jordan-trail-reveal-mask"
+                    maskUnits="userSpaceOnUse"
+                    x="0"
+                    y="0"
+                    width={JORDAN_MAP_VIEWBOX.width}
+                    height={JORDAN_MAP_VIEWBOX.height}
+                  >
+                    <path
+                      d={scenicTrailPath}
+                      fill="none"
+                      stroke="#ffffff"
+                      strokeWidth="14"
+                      strokeLinecap="round"
+                      className="jordan-map__trail-mask"
+                    />
+                  </mask>
                 </defs>
 
-                {/* Soft offset ground shadow (cheap GPU alternative to feDropShadow) */}
-                <path
-                  d={JORDAN_BORDER_PATH}
-                  transform="translate(0, 7)"
-                  fill="rgb(var(--shadow) / 0.14)"
-                />
+                {/* Stage 2: Base Jordan landmass + soft offset shadow bloom in */}
+                <g className="jordan-map__land">
+                  <path
+                    d={JORDAN_BORDER_PATH}
+                    transform="translate(0, 7)"
+                    fill="rgb(var(--shadow) / 0.14)"
+                  />
+                  <path d={JORDAN_BORDER_PATH} fill="url(#jordan-land-grad)" />
+                </g>
 
-                {/* Base Jordan landmass */}
-                <path d={JORDAN_BORDER_PATH} fill="url(#jordan-land-grad)" />
-
-                {/* Clipped regional washes + 12 governorates */}
-                <g clipPath="url(#jordan-land-clip)">
+                {/* Stage 3: Clipped regional washes + 12 governorates */}
+                <g
+                  clipPath="url(#jordan-land-clip)"
+                  className="jordan-map__regions"
+                >
                   <rect
                     x="0"
                     y="0"
@@ -294,29 +384,36 @@ export function JordanMap({ places }: JordanMapProps) {
                     fill="url(#jordan-south-glow)"
                   />
 
-                  {/* Governorate boundaries + soft highlight on active region */}
+                  {/* Governorate boundaries draw North -> South + soft highlight on active region */}
                   {JORDAN_GOVERNORATES.map((gov) => {
                     const isHighlighted = highlightedGovs.has(gov.id);
+                    const govDelayMs = GOV_DRAW_DELAY_MS[gov.id] ?? 750;
                     return (
                       <path
                         key={gov.id}
                         d={gov.d}
+                        pathLength={100}
                         fill="var(--map-gov-active)"
                         fillOpacity={isHighlighted ? 0.15 : 0}
                         stroke="var(--map-gov-stroke)"
-                        strokeOpacity={isHighlighted ? 0.55 : 0.28}
-                        strokeWidth={isHighlighted ? 1.2 : 0.85}
+                        strokeOpacity={isHighlighted ? 0.6 : 0.34}
+                        strokeWidth={isHighlighted ? 1.25 : 0.9}
                         strokeLinejoin="round"
-                        style={{
-                          transition:
-                            "fill-opacity 320ms ease, stroke-opacity 320ms ease",
-                        }}
+                        strokeLinecap="round"
+                        className="jordan-map__gov"
+                        style={
+                          {
+                            "--gov-delay": `${govDelayMs}ms`,
+                            transition:
+                              "fill-opacity 320ms ease, stroke-opacity 320ms ease",
+                          } as React.CSSProperties
+                        }
                       />
                     );
                   })}
                 </g>
 
-                {/* Subtle water features: Jordan River, Dead Sea, Gulf of Aqaba */}
+                {/* Stage 3: Water features — Jordan River draws down into Dead Sea */}
                 <g aria-hidden="true">
                   <path
                     d={JORDAN_RIVER_PATH}
@@ -324,57 +421,67 @@ export function JordanMap({ places }: JordanMapProps) {
                     stroke="var(--map-water-stroke)"
                     strokeWidth="1.6"
                     strokeLinecap="round"
-                    strokeOpacity="0.6"
+                    strokeOpacity="0.65"
+                    className="jordan-map__river"
                   />
-                  <path
-                    d={DEAD_SEA_PATH}
-                    fill="var(--map-water)"
-                    fillOpacity={isDeadSeaActive ? 0.95 : 0.78}
-                    stroke="var(--map-water-stroke)"
-                    strokeWidth="1.2"
-                    style={{ transition: "fill-opacity 300ms ease" }}
-                  />
-                  <path
-                    d={GULF_OF_AQABA_PATH}
-                    fill="var(--map-water)"
-                    fillOpacity="0.75"
-                    stroke="var(--map-water-stroke)"
-                    strokeWidth="1.1"
-                  />
+                  <g className="jordan-map__water">
+                    <path
+                      d={DEAD_SEA_PATH}
+                      fill="var(--map-water)"
+                      fillOpacity={isDeadSeaActive ? 0.95 : 0.78}
+                      stroke="var(--map-water-stroke)"
+                      strokeWidth="1.2"
+                      style={{ transition: "fill-opacity 300ms ease" }}
+                    />
+                    <path
+                      d={GULF_OF_AQABA_PATH}
+                      fill="var(--map-water)"
+                      fillOpacity="0.75"
+                      stroke="var(--map-water-stroke)"
+                      strokeWidth="1.1"
+                    />
+                  </g>
                 </g>
 
-                {/* Crisp animated national border */}
+                {/* Stage 1: Crisp animated national border sketches first */}
                 <path
                   d={JORDAN_BORDER_PATH}
                   fill="none"
                   stroke="var(--map-border)"
-                  strokeWidth="2.2"
+                  strokeWidth="2.3"
                   strokeLinejoin="round"
                   strokeLinecap="round"
                   className="jordan-map__outline"
                 />
 
-                {/* Dotted scenic trail connecting all 8 destinations North -> South */}
-                <g aria-hidden="true" className="jordan-map__trail">
-                  <path
-                    d={scenicTrailPath}
-                    fill="none"
-                    stroke="var(--surface)"
-                    strokeWidth="4.4"
-                    strokeLinecap="round"
-                    strokeOpacity="0.4"
-                  />
-                  <path
-                    d={scenicTrailPath}
-                    fill="none"
-                    stroke="var(--map-trail)"
-                    strokeWidth="2.3"
-                    strokeDasharray="2 7.5"
-                    strokeLinecap="round"
-                  />
-                  {/* Precise anchor dots where each pin tip touches the map */}
-                  {markers.map(({ place, point }) => {
+                {/* Stage 4: Dotted scenic trail traces smoothly North -> South */}
+                <g aria-hidden="true">
+                  <g
+                    mask="url(#jordan-trail-reveal-mask)"
+                    opacity="0.78"
+                  >
+                    <path
+                      d={scenicTrailPath}
+                      fill="none"
+                      stroke="var(--surface)"
+                      strokeWidth="4.4"
+                      strokeLinecap="round"
+                      strokeOpacity="0.4"
+                    />
+                    <path
+                      d={scenicTrailPath}
+                      fill="none"
+                      stroke="var(--map-trail)"
+                      strokeWidth="2.3"
+                      strokeDasharray="2 7.5"
+                      strokeLinecap="round"
+                    />
+                  </g>
+                  {/* Precise anchor dots appear synchronized with each pin */}
+                  {markers.map(({ place, index, point }) => {
                     const isActive = place.slug === activePlace.slug;
+                    const delayMs =
+                      PIN_REVEAL_DELAYS_MS[index] ?? 1100 + index * 115;
                     return (
                       <circle
                         key={`anchor-${place.slug}`}
@@ -384,80 +491,90 @@ export function JordanMap({ places }: JordanMapProps) {
                         fill={isActive ? "var(--primary)" : "var(--surface)"}
                         stroke="var(--primary)"
                         strokeWidth="1.6"
+                        style={
+                          {
+                            "--anchor-delay": `${delayMs}ms`,
+                          } as React.CSSProperties
+                        }
+                        className="jordan-map__anchor"
                       />
                     );
                   })}
                 </g>
 
-                {/* Cartographic labels & minimal compass rose */}
+                {/* Cartographic labels & compass rose settling to true North */}
                 <g
                   aria-hidden="true"
                   fill="var(--map-compass)"
                   fontFamily="var(--font-display)"
                 >
-                  <text
-                    x="388"
-                    y="246"
-                    textAnchor="middle"
-                    fontSize="13"
-                    letterSpacing="5.5"
-                    opacity="0.28"
-                    fontWeight="700"
-                  >
-                    JORDAN
-                  </text>
-                  <text
-                    x="128"
-                    y="355"
-                    textAnchor="end"
-                    fontSize="9.5"
-                    fontStyle="italic"
-                    opacity="0.65"
-                  >
-                    Dead Sea
-                  </text>
-                  <text
-                    x="98"
-                    y="646"
-                    textAnchor="middle"
-                    fontSize="9.5"
-                    fontStyle="italic"
-                    opacity="0.65"
-                  >
-                    Gulf of Aqaba
-                  </text>
-
-                  {/* Minimal Compass Rose in southeast open margin */}
-                  <g transform="translate(534, 540)" opacity="0.58">
-                    <circle
-                      cx="0"
-                      cy="0"
-                      r="24"
-                      fill="none"
-                      stroke="var(--map-compass)"
-                      strokeWidth="0.9"
-                      strokeDasharray="2 3"
-                    />
-                    <path
-                      d="M0,-19 L4,-4 L19,0 L4,4 L0,19 L-4,4 L-19,0 L-4,-4 Z"
-                      fill="none"
-                      stroke="var(--map-compass)"
-                      strokeWidth="1"
-                    />
-                    <path
-                      d="M0,-19 L3.5,-4 L0,-6 L-3.5,-4 Z"
-                      fill="var(--primary)"
-                    />
+                  <g className="jordan-map__carto">
                     <text
-                      x="0"
-                      y="-28"
+                      x="388"
+                      y="246"
                       textAnchor="middle"
-                      fontSize="10"
+                      fontSize="13"
+                      letterSpacing="5.5"
+                      opacity="0.28"
                       fontWeight="700"
-                      fontFamily="var(--font-sans)"
                     >
-                      N
+                      JORDAN
                     </text>
+                    <text
+                      x="128"
+                      y="355"
+                      textAnchor="end"
+                      fontSize="9.5"
+                      fontStyle="italic"
+                      opacity="0.65"
+                    >
+                      Dead Sea
+                    </text>
+                    <text
+                      x="98"
+                      y="646"
+                      textAnchor="middle"
+                      fontSize="9.5"
+                      fontStyle="italic"
+                      opacity="0.65"
+                    >
+                      Gulf of Aqaba
+                    </text>
+                  </g>
+
+                  {/* Minimal Compass Rose rotates smoothly into North */}
+                  <g transform="translate(534, 540)">
+                    <g className="jordan-map__compass">
+                      <circle
+                        cx="0"
+                        cy="0"
+                        r="24"
+                        fill="none"
+                        stroke="var(--map-compass)"
+                        strokeWidth="0.9"
+                        strokeDasharray="2 3"
+                      />
+                      <path
+                        d="M0,-19 L4,-4 L19,0 L4,4 L0,19 L-4,4 L-19,0 L-4,-4 Z"
+                        fill="none"
+                        stroke="var(--map-compass)"
+                        strokeWidth="1"
+                      />
+                      <path
+                        d="M0,-19 L3.5,-4 L0,-6 L-3.5,-4 Z"
+                        fill="var(--primary)"
+                      />
+                      <text
+                        x="0"
+                        y="-28"
+                        textAnchor="middle"
+                        fontSize="10"
+                        fontWeight="700"
+                        fontFamily="var(--font-sans)"
+                      >
+                        N
+                      </text>
+                    </g>
                   </g>
                 </g>
               </svg>
@@ -467,6 +584,8 @@ export function JordanMap({ places }: JordanMapProps) {
                 {markers.map(({ place, index, point }) => {
                   const isActive = place.slug === activePlace.slug;
                   const has360 = Boolean(place.streetViewUrl);
+                  const pinDelayMs =
+                    PIN_REVEAL_DELAYS_MS[index] ?? 1100 + index * 115;
 
                   return (
                     <button
@@ -483,61 +602,86 @@ export function JordanMap({ places }: JordanMapProps) {
                         {
                           left: `${point.xPct}%`,
                           top: `${point.yPct}%`,
-                          "--pin-delay": `${260 + index * 60}ms`,
+                          "--pin-delay": `${pinDelayMs}ms`,
                         } as React.CSSProperties
                       }
                       className={`jordan-map__pin pointer-events-auto group absolute cursor-pointer focus-visible:z-30 focus-visible:outline-none ${
                         isActive ? "z-20" : "z-10 hover:z-30"
                       }`}
                     >
-                      {/* Active-only subtle radar pulse centered on the pin tip */}
-                      {isActive && (
-                        <span
-                          aria-hidden="true"
-                          className="jordan-map__pulse pointer-events-none absolute bottom-0 left-1/2 h-4 w-4 -translate-x-1/2 translate-y-1/2 rounded-full bg-primary/45"
-                        />
-                      )}
-
-                      {/* Pin visual body */}
+                      {/* Grounded FX layer (fades in once right as pin tip lands) */}
                       <span
-                        className={`relative block transition-transform duration-200 ease-out ${
-                          isActive
-                            ? "-translate-y-1 scale-125"
-                            : "group-hover:-translate-y-1 group-hover:scale-115 group-focus-visible:-translate-y-1 group-focus-visible:scale-115"
-                        }`}
+                        aria-hidden="true"
+                        className="jordan-map__pin-grounded pointer-events-none absolute inset-0"
                       >
-                        {/* Classic Teardrop Map Marker */}
-                        <svg
-                          viewBox="0 0 28 34"
-                          aria-hidden="true"
-                          className={`h-5 w-4 drop-shadow-sm transition-colors duration-200 sm:h-6 sm:w-5 ${
+                        {/* Ground contact shadow synced with hover & active float */}
+                        <span
+                          className={`absolute bottom-0 left-1/2 h-1.5 w-3.5 -translate-x-1/2 translate-y-1/2 rounded-full bg-black/35 blur-[1px] transition-all duration-200 dark:bg-black/70 ${
                             isActive
-                              ? "drop-shadow-[0_4px_10px_rgba(184,74,39,0.45)]"
-                              : ""
+                              ? "jordan-map__pin-shadow-core--active"
+                              : "opacity-45 group-hover:scale-75 group-hover:opacity-25"
                           }`}
-                        >
-                          <path
-                            d="M14 1.5C7.1 1.5 1.5 7.1 1.5 14c0 9.1 10.6 17.6 11.9 18.6a1 1 0 0 0 1.2 0C15.9 31.6 26.5 23.1 26.5 14 26.5 7.1 20.9 1.5 14 1.5Z"
-                            fill={isActive ? "var(--primary)" : "var(--surface)"}
-                            stroke="var(--primary)"
-                            strokeWidth={isActive ? "1.6" : "2.4"}
-                          />
-                          <circle
-                            cx="14"
-                            cy="13.5"
-                            r={isActive ? "4.6" : "4.2"}
-                            fill={
-                              isActive
-                                ? "var(--primary-foreground)"
-                                : "var(--primary)"
-                            }
-                          />
-                        </svg>
+                        />
+
+                        {/* Active-only dual staggered sonar rings centered on the pin tip */}
+                        {isActive && (
+                          <>
+                            <span className="jordan-map__pulse absolute bottom-0 left-1/2 h-4 w-4 -translate-x-1/2 translate-y-1/2 rounded-full bg-primary/40" />
+                            <span className="jordan-map__pulse jordan-map__pulse--delayed absolute bottom-0 left-1/2 h-4 w-4 -translate-x-1/2 translate-y-1/2 rounded-full border border-primary/70" />
+                          </>
+                        )}
                       </span>
 
-                      {/* Non-overlapping destination label pill */}
+                      {/* One-shot impact ripple when the pin lands on the map */}
                       <span
-                        className={`absolute inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2 py-0.5 text-[10px] font-semibold leading-tight tracking-tight shadow-xs transition-all duration-200 group-focus-visible:ring-2 group-focus-visible:ring-primary group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-surface sm:px-2.5 sm:text-xs ${
+                        aria-hidden="true"
+                        className="jordan-map__pin-ripple pointer-events-none absolute bottom-0 left-1/2 h-4 w-4 -translate-x-1/2 translate-y-1/2 rounded-full border-2 border-primary"
+                      />
+
+                      {/* Entrance drop wrapper (separated so drop never collides with hover/active float) */}
+                      <span className="jordan-map__pin-drop relative block">
+                        <span
+                          className={`jordan-map__pin-body relative block transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
+                            isActive
+                              ? "jordan-map__pin-body--active"
+                              : "group-hover:-translate-y-1.5 group-hover:scale-115 group-focus-visible:-translate-y-1.5 group-focus-visible:scale-115"
+                          }`}
+                        >
+                          {/* Classic Teardrop Map Marker */}
+                          <svg
+                            viewBox="0 0 28 34"
+                            aria-hidden="true"
+                            className={`h-5 w-4 drop-shadow-sm transition-colors duration-200 sm:h-6 sm:w-5 ${
+                              isActive
+                                ? "drop-shadow-[0_4px_10px_rgba(184,74,39,0.45)]"
+                                : ""
+                            }`}
+                          >
+                            <path
+                              d="M14 1.5C7.1 1.5 1.5 7.1 1.5 14c0 9.1 10.6 17.6 11.9 18.6a1 1 0 0 0 1.2 0C15.9 31.6 26.5 23.1 26.5 14 26.5 7.1 20.9 1.5 14 1.5Z"
+                              fill={
+                                isActive ? "var(--primary)" : "var(--surface)"
+                              }
+                              stroke="var(--primary)"
+                              strokeWidth={isActive ? "1.6" : "2.4"}
+                            />
+                            <circle
+                              cx="14"
+                              cy="13.5"
+                              r={isActive ? "4.6" : "4.2"}
+                              fill={
+                                isActive
+                                  ? "var(--primary-foreground)"
+                                  : "var(--primary)"
+                              }
+                            />
+                          </svg>
+                        </span>
+                      </span>
+
+                      {/* Non-overlapping destination label pill popping smoothly right after landing */}
+                      <span
+                        className={`jordan-map__pin-label absolute inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2 py-0.5 text-[10px] font-semibold leading-tight tracking-tight shadow-xs transition-colors duration-200 group-focus-visible:ring-2 group-focus-visible:ring-primary group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-surface sm:px-2.5 sm:text-xs ${
                           LABEL_POSITION_CLASSES[point.labelSide]
                         } ${
                           isActive
@@ -635,8 +779,8 @@ export function JordanMap({ places }: JordanMapProps) {
                     </div>
                   )}
 
-                  {/* Mount live 360° iframe only once #map enters viewport & modal is closed */}
-                  {hasRevealed && !isViewerOpen && (
+                  {/* Mount live 360° iframe only after the map draw settles (0 frame contention) */}
+                  {is360Ready && !isViewerOpen && (
                     <iframe
                       key={activePlace.streetViewUrl}
                       src={activePlace.streetViewUrl}
@@ -737,7 +881,10 @@ export function JordanMap({ places }: JordanMapProps) {
                     <button
                       key={place.slug}
                       type="button"
-                      onClick={() => setActiveSlug(place.slug)}
+                      onClick={() => {
+                        setIs360Ready(true);
+                        setActiveSlug(place.slug);
+                      }}
                       aria-pressed={isActive}
                       className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-all duration-200 ${
                         isActive
