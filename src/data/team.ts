@@ -29,10 +29,10 @@ export const teamMembers: TeamMember[] = [
   },
   {
     id: "member-3",
-    name: "Team Member 03",
-    role: "Multimedia & Visual Assets",
+    name: "Moayad Al Hamouri",
+    role: "Interactive Map & Documentation",
     contribution:
-      "Curated high-resolution photography, custom illustrations, and media assets across all destinations.",
+      "Designed the core foundation of the interactive map we built upon, and handled the project reports and documentation.",
   },
   {
     id: "member-4",

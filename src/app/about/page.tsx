@@ -178,7 +178,7 @@ export default function AboutPage() {
                     <>
                       <span
                         aria-hidden="true"
-                        className="royal-card-sheen pointer-events-none absolute inset-y-0 -left-1/3 w-1/2"
+                        className="royal-card-sheen pointer-events-none absolute -inset-full"
                       />
                       <svg
                         viewBox="0 0 360 360"

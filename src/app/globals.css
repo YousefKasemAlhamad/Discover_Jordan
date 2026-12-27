@@ -1497,20 +1497,24 @@
   /* Subtle diagonal gloss sweep & realistic micro-glints inside Yousef's card */
   .royal-card-sheen {
     background: linear-gradient(
-      110deg,
-      transparent 34%,
-      rgb(255 248 205 / 0.16) 50%,
-      transparent 66%
+      130deg,
+      transparent 44%,
+      rgb(255 248 205 / 0.06) 47%,
+      rgb(255 248 205 / 0.17) 50%,
+      rgb(255 248 205 / 0.06) 53%,
+      transparent 56%
     );
-    animation: royal-card-sweep 5.4s ease-in-out infinite;
+    animation: royal-card-sweep 5.2s linear infinite;
   }
 
   .dark .royal-card-sheen {
     background: linear-gradient(
-      110deg,
-      transparent 34%,
-      rgb(255 242 175 / 0.1) 50%,
-      transparent 66%
+      130deg,
+      transparent 44%,
+      rgb(255 242 175 / 0.04) 47%,
+      rgb(255 242 175 / 0.11) 50%,
+      rgb(255 242 175 / 0.04) 53%,
+      transparent 56%
     );
   }
 
@@ -1799,12 +1803,12 @@
 
 @keyframes royal-card-sweep {
   0%,
-  35% {
-    transform: translateX(-140%) skewX(-20deg);
+  14% {
+    transform: translate3d(-32%, -32%, 0);
   }
-  78%,
+  72%,
   100% {
-    transform: translateX(220%) skewX(-20deg);
+    transform: translate3d(32%, 32%, 0);
   }
 }
 
