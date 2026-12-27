@@ -1828,3 +1828,99 @@
     transform: scale(0.45) rotate(36deg);
   }
 }
+
+/* ------------------------------------------------------------------
+ * Place Story Reader (Text-to-Speech Audio Guide)
+ * GPU-only animations (`transform`, `opacity`)
+ * ------------------------------------------------------------------ */
+@layer components {
+  .tts-eq {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 14px;
+  }
+
+  .tts-eq > span {
+    display: block;
+    width: 3px;
+    height: 100%;
+    border-radius: 9999px;
+    background-color: currentColor;
+    transform-origin: bottom;
+    transform: scaleY(0.3);
+    animation: tts-eq 0.9s ease-in-out infinite;
+    animation-play-state: paused;
+  }
+
+  .tts-eq > span:nth-child(2) {
+    animation-delay: -0.3s;
+  }
+  .tts-eq > span:nth-child(3) {
+    animation-delay: -0.6s;
+  }
+  .tts-eq > span:nth-child(4) {
+    animation-delay: -0.15s;
+  }
+
+  .tts-eq--active > span {
+    animation-play-state: running;
+  }
+
+  .tts-play-ring {
+    animation: tts-ring 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  .tts-progress-fill {
+    transform-origin: left center;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .tts-sentence {
+    border-radius: 0.35rem;
+    padding: 0.05em 0.15em;
+    margin: 0 -0.15em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease;
+  }
+
+  .tts-sentence--active {
+    background-color: color-mix(in srgb, var(--primary) 16%, transparent);
+    color: var(--text);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tts-eq > span,
+    .tts-play-ring {
+      animation: none !important;
+    }
+    .tts-progress-fill,
+    .tts-sentence {
+      transition: none;
+    }
+  }
+}
+
+@keyframes tts-eq {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes tts-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}

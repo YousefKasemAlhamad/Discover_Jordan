@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getPlaceBySlug, places } from "@/data/places";
 import { getMediaUrl } from "@/lib/media";
 import PlaceGallery from "@/components/PlaceGallery";
+import PlaceStoryReader from "@/components/PlaceStoryReader";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
 
 export const dynamicParams = false;
@@ -43,7 +44,11 @@ export default async function PlacePage({
         </div>
       )}
 
-      <p>{place.description ?? place.shortDescription}</p>
+      <PlaceStoryReader
+        key={place.slug}
+        placeName={place.name}
+        paragraphs={place.story ?? [place.description ?? place.shortDescription]}
+      />
 
       {place.gallery && place.gallery.length > 0 && (
         <section style={{ marginTop: 48 }}>

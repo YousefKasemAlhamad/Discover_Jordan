@@ -44,6 +44,8 @@ export interface Place {
   // ---- Later phase ---------------------------------------------------
   /** Long-form article for the detail page & text-to-speech reader */
   description?: string;
+  /** 4 short narrated paragraphs for the place page's text-to-speech story reader */
+  story?: string[];
   /** Gallery image paths for the lightbox */
   gallery?: string[];
   /** YouTube video ID for the embedded video */
